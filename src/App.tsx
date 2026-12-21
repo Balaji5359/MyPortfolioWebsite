@@ -13,13 +13,38 @@ const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
-/** Scroll to top on page change, or to the #section in the URL. */
+/**
+ * Scrolling rules:
+ * - a refresh always opens at the top of the page (no browser scroll restore, no leftover #section);
+ * - links to "#section" scroll there smoothly without putting the #section in the address bar;
+ * - an address that arrives with a #section (shared link, or a link from another page) scrolls there once, then the #section is removed.
+ */
 const ScrollManager = () => {
   const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const a = (e.target as HTMLElement).closest('a');
+      const href = a?.getAttribute('href');
+      if (!href || a?.target === '_blank') return;
+      const m = href.match(/^(\/)?#([\w-]+)$/);
+      if (!m || (m[1] && window.location.pathname !== '/')) return;
+      const el = document.getElementById(m[2]);
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth' });
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
   useEffect(() => {
     if (hash) {
       const go = () => document.getElementById(hash.slice(1))?.scrollIntoView();
-      requestAnimationFrame(go); setTimeout(go, 300);
+      requestAnimationFrame(go);
+      setTimeout(() => { go(); window.history.replaceState(null, '', pathname); }, 400);
     } else window.scrollTo(0, 0);
   }, [pathname, hash]);
   return null;
