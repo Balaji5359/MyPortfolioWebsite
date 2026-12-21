@@ -7,6 +7,7 @@ import { AdminLayer } from '@/components/admin/Admin';
 import Index from './pages/Index';
 
 const JRFExperience = lazy(() => import('./pages/JRFExperience'));
+const PhDJourney = lazy(() => import('./pages/PhDJourney'));
 const Resume = lazy(() => import('./pages/Resume'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
@@ -34,7 +35,7 @@ const Layout = () => {
           <Outlet />
         </Suspense>
       </main>
-      <Footer />
+      {!/^\/(jrf-experience|phd-journey|blog)/.test(pathname) && <Footer />}
       <AdminLayer />
     </div>
   );
@@ -48,6 +49,7 @@ const App = () => (
         <Route element={<Layout />}>
           <Route path="/" element={<Index />} />
           <Route path="/jrf-experience" element={<JRFExperience />} />
+          <Route path="/phd-journey" element={<PhDJourney />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />

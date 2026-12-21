@@ -18,7 +18,7 @@ const Footer = () => {
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li><a href="/#research" className="hover:text-foreground">Research</a></li>
             <li><Link to="/jrf-experience" className="hover:text-foreground">JRF Journey</Link></li>
-            <li><a href="/#phd" className="hover:text-foreground">PhD Journey</a></li>
+            <li><Link to="/phd-journey" className="hover:text-foreground">PhD Journey</Link></li>
             <li><a href="/#publications" className="hover:text-foreground">Publications</a></li>
             <li><a href="/#beyond" className="hover:text-foreground">Beyond research</a></li>
             <li><Link to="/blog" className="hover:text-foreground">Blog</Link></li>

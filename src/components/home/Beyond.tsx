@@ -8,6 +8,7 @@ import { callApi } from '@/lib/api';
 import type { ListSectionKey } from '@/data/types';
 
 const TABS: { key: ListSectionKey; label: string }[] = [
+  { key: 'talks', label: 'Talks & sessions' },
   { key: 'events', label: 'Conferences & events' },
   { key: 'hackathons', label: 'Hackathons & awards' },
   { key: 'activities', label: 'Activities' },
@@ -16,13 +17,13 @@ const TABS: { key: ListSectionKey; label: string }[] = [
 
 export const Beyond = () => {
   const { content } = useSite();
-  const [tab, setTab] = useState<ListSectionKey>('events');
+  const [tab, setTab] = useState<ListSectionKey>('talks');
   const [all, setAll] = useState(false);
   const items = visible(content[tab].items);
   const shown = all ? items : items.slice(0, 6);
   return (
     <Section id="beyond" eyebrow="Beyond research" title="Community, Events & Awards"
-      intro="Conferences and workshops I attended, hackathons, awards and activities from my undergraduate years and the AWS community.">
+      intro="Talks I gave, events I attended, hackathons, awards and activities from my undergraduate years and the AWS community.">
       <div className="mb-6 flex items-center justify-between gap-3">
         <div className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="tablist">
           {TABS.map(t => (

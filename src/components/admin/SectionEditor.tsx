@@ -107,12 +107,17 @@ const SectionEditor = () => {
                       </div>
                       {open === i && (
                         <div className="space-y-4 border-t border-border px-3 py-4">
-                          {fields.map(f => (
+                          {fields.map(f0 => {
+                            const f = f0.dynamic === 'parents'
+                              ? { ...f0, options: list.items.filter(x => !x.parent && x.id !== it.id).map(x => x.id), labels: Object.fromEntries(list.items.map(x => [x.id, x.title])) }
+                              : f0;
+                            return (
                             <Row key={f.key} field={f}>
                               <FieldInput field={f} folder={folder} value={(it as any)[f.key]}
                                 onChange={v => setItems(list.items.map((x, j) => j === i ? { ...x, [f.key]: v } : x))} />
                             </Row>
-                          ))}
+                            );
+                          })}
                         </div>
                       )}
                     </div>

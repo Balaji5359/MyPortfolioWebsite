@@ -15,6 +15,11 @@ interface Ctx {
   editing: SectionKey | null;
   openEditor: (section: SectionKey) => void;
   closeEditor: () => void;
+  /** Every saved section, including ones not in defaults (e.g. PhD log months "phd-2027-01"). */
+  raw: Record<string, unknown>;
+  saveRaw: (key: string, data: unknown) => Promise<void>;
+  removeRaw: (key: string) => Promise<void>;
+  loaded: boolean;
   loginOpen: boolean;
   setLoginOpen: (v: boolean) => void;
 }
@@ -29,18 +34,22 @@ export const ContentProvider = ({ children }: { children: ReactNode }) => {
   const [passkey, setPasskey] = useState(readKey);
   const [editing, setEditing] = useState<SectionKey | null>(null);
   const [loginOpen, setLoginOpen] = useState(false);
+  const [raw, setRaw] = useState<Record<string, unknown>>({});
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     getContent()
       .then(res => {
         const s = res?.sections || {};
+        setRaw(s);
         setContent(prev => {
           const next = { ...prev } as Record<string, unknown>;
           for (const [k, v] of Object.entries(s)) if (k in prev && v) next[k] = v;
           return next as SiteContent;
         });
       })
-      .catch(() => { /* site works with built-in content */ });
+      .catch(() => { /* site works with built-in content */ })
+      .finally(() => setLoaded(true));
   }, []);
 
   const login = useCallback(async (pk: string) => {
@@ -67,12 +76,23 @@ export const ContentProvider = ({ children }: { children: ReactNode }) => {
     setContent(prev => ({ ...prev, [section]: defaults[section] }));
   }, [passkey]);
 
+  const saveRaw = useCallback(async (key: string, data: unknown) => {
+    await saveContent(passkey, key, data);
+    setRaw(prev => ({ ...prev, [key]: data }));
+  }, [passkey]);
+
+  const removeRaw = useCallback(async (key: string) => {
+    await resetContent(passkey, key);
+    setRaw(prev => { const n = { ...prev }; delete n[key]; return n; });
+  }, [passkey]);
+
   const upload = useCallback((file: File, folder: string) => uploadFile(passkey, file, folder), [passkey]);
 
   const value = useMemo<Ctx>(() => ({
     content, isAdmin: !!passkey, passkey, login, logout, save, reset, upload,
     editing, openEditor: setEditing, closeEditor: () => setEditing(null), loginOpen, setLoginOpen,
-  }), [content, passkey, login, logout, save, reset, upload, editing, loginOpen]);
+    raw, saveRaw, removeRaw, loaded,
+  }), [content, passkey, login, logout, save, reset, upload, editing, loginOpen, raw, saveRaw, removeRaw, loaded]);
 
   return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>;
 };

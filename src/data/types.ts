@@ -20,6 +20,8 @@ export interface Item {
   links?: LinkItem[];
   featured?: boolean;
   hidden?: boolean;
+  /** id of the parent item (e.g. a workstream inside a research project) */
+  parent?: string;
 }
 
 export interface ListSection {

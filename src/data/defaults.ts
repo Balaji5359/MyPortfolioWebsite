@@ -5,15 +5,15 @@ import type { SiteContent } from './types';
 export const defaults: SiteContent = {
  "profile": {
   "name": "R Balaji",
-  "headline": "Junior Research Fellow · Incoming PhD Scholar",
-  "affiliation": "BITS Pilani, Hyderabad Campus",
-  "tagline": "AI for climate and health — remote sensing of heat stress and AI-driven analysis of historical records.",
-  "statement": "I am a Junior Research Fellow on the British Academy-funded BREATHE project at BITS Pilani, Hyderabad Campus, in collaboration with the University of Warwick and One Health Trust. My work brings together satellite and climate reanalysis data with AI-based analysis of multilingual archival records to understand how heat stress has built up in peri-urban Karnataka and who carries its burden. I begin my PhD coursework at BITS Pilani in January 2027.",
+  "headline": "PhD Scholar · Junior Research Fellow",
+  "affiliation": "Computer Science & Information Systems, BITS Pilani, Hyderabad Campus",
+  "tagline": "Remote sensing of heat stress and AI-driven analysis of historical records, for climate and health research.",
+  "statement": "I am a PhD scholar in Computer Science & Information Systems at BITS Pilani, Hyderabad Campus, and a Junior Research Fellow on the British Academy-funded BREATHE project with the University of Warwick and One Health Trust. Right now I build long-term heat-stress datasets for Bidar and Chikkaballapur from MODIS land surface temperature and ERA5 reanalysis, and AI pipelines (OCR, NLP, RAG) that turn multilingual archival records into structured evidence.\n\nBefore research, I completed a B.Tech in Computer Science & Technology at MITS Madanapalle (CGPA 8.68), qualified GATE Data Science & AI 2025 (AIR 7217), and worked as an AI engineer, founding SkillRoute AI, an AI speaking-practice product used by 200+ students.",
   "photo": "images/site/my-image.webp",
   "location": "Hyderabad, India",
   "email": "rrbalaji2020@gmail.com",
   "cvUrl": "https://1drv.ms/w/c/4dba723c3a32d248/IQDB-JC5iYzkS4YVaP5wPXYYAciotiOitKDzs2CZVf2ewDY?e=P7sF8g",
-  "status": "Open to research collaborations",
+  "status": "PhD Scholar · BITS Pilani",
   "interests": [
    "Remote Sensing",
    "Heat Stress & UTCI",
@@ -32,12 +32,12 @@ export const defaults: SiteContent = {
     "label": "ERA5 heat data (1980–2025)"
    },
    {
-    "value": "18",
-    "label": "Historical data themes"
-   },
-   {
     "value": "AIR 7217",
     "label": "GATE DA 2025"
+   },
+   {
+    "value": "200+",
+    "label": "Students on my AI product"
    }
   ],
   "socials": [
@@ -61,7 +61,7 @@ export const defaults: SiteContent = {
  },
  "research": {
   "title": "Research",
-  "intro": "BREATHE — Building Resilience through Equitable Action on Temperature, Heat, and indoor Emissions — studies how historical and intersectional inequalities shape exposure to heat and indoor air pollution in peri-urban Bidar and Chikkaballapur, Karnataka. I work on two strands of the project.",
+  "intro": "Research projects I work on. Each project lists the workstreams I contribute to.",
   "items": [
    {
     "id": "breathe",
@@ -70,7 +70,7 @@ export const defaults: SiteContent = {
     "org": "University of Warwick · BITS Pilani Hyderabad · One Health Trust",
     "date": "Sep 2026 – present",
     "featured": true,
-    "description": "An interdisciplinary project combining remote sensing, historical and archival analysis, household surveys and participatory mapping to understand gendered and intersectional exposure to heat and indoor air pollution.",
+    "description": "BREATHE — Building Resilience through Equitable Action on Temperature, Heat, and indoor Emissions — studies how historical and intersectional inequalities shape exposure to heat and indoor air pollution in peri-urban Bidar and Chikkaballapur, Karnataka. It combines remote sensing, archival analysis, household surveys and participatory mapping.",
     "tags": [
      "British Academy",
      "University of Warwick",
@@ -82,7 +82,8 @@ export const defaults: SiteContent = {
       "label": "My monthly research log",
       "url": "/jrf-experience"
      }
-    ]
+    ],
+    "category": "Project"
    },
    {
     "id": "remote-sensing",
@@ -103,7 +104,8 @@ export const defaults: SiteContent = {
      "Google Earth Engine",
      "QGIS",
      "Python"
-    ]
+    ],
+    "parent": "breathe"
    },
    {
     "id": "historical",
@@ -124,34 +126,35 @@ export const defaults: SiteContent = {
      "RAG",
      "Evaluation",
      "Kannada · Telugu · English"
-    ]
+    ],
+    "parent": "breathe"
    }
   ]
  },
  "phd": {
   "title": "PhD Journey",
-  "intro": "Admitted to the PhD programme at BITS Pilani, Hyderabad Campus. Coursework begins in January 2027 alongside my JRF work on BREATHE.",
+  "intro": "PhD scholar in Computer Science & Information Systems at BITS Pilani, Hyderabad Campus, alongside my JRF work on BREATHE. I log my PhD work month by month.",
   "items": [
    {
     "id": "jrf",
     "date": "Sep 2026",
     "title": "Junior Research Fellow, BREATHE",
-    "description": "Working on remote sensing and historical data analysis at BITS Pilani, Hyderabad Campus.",
-    "status": "current"
+    "description": "Remote sensing and historical data analysis at BITS Pilani, Hyderabad Campus.",
+    "status": "done"
    },
    {
     "id": "admission",
-    "date": "Nov 2026",
-    "title": "PhD admission, BITS Pilani Hyderabad",
-    "description": "Cleared the written test and interview.",
+    "date": "Dec 2026",
+    "title": "Joined the PhD programme, CSIS",
+    "description": "Cleared the written test and interview; enrolled at BITS Pilani, Hyderabad Campus.",
     "status": "done"
    },
    {
     "id": "coursework",
     "date": "Jan 2027",
-    "title": "PhD coursework begins",
+    "title": "PhD coursework",
     "description": "Core coursework and shaping a focused research problem.",
-    "status": "next"
+    "status": "current"
    },
    {
     "id": "thesis",
@@ -163,8 +166,8 @@ export const defaults: SiteContent = {
   ]
  },
  "publications": {
-  "title": "Publications",
-  "intro": "Papers from the BREATHE project are in preparation. This list will grow as they are submitted and published.",
+  "title": "Publications, Conferences & Trainings",
+  "intro": "Papers, conferences I present at or attend, and trainings and workshops during my PhD.",
   "items": []
  },
  "experience": {
@@ -199,30 +202,8 @@ export const defaults: SiteContent = {
     ]
    },
    {
-    "id": "rizzle-technology",
-    "title": "Software Engineer Intern",
-    "org": "Rizzle Technology",
-    "date": "Apr 2026 – Jun 2026",
-    "location": "Bengaluru, India",
-    "subtitle": "",
-    "points": [
-     "Investigated slow ERP search performance; redesigned data structure and added caching/indexing — reduced average search response time by 95–98%.",
-     "Developing backend APIs with Java + Spring Boot and integrating MongoDB and DynamoDB for data persistence."
-    ],
-    "tags": [
-     "React.js",
-     "Next.js",
-     "Java",
-     "Spring Boot",
-     "MongoDB",
-     "DynamoDB"
-    ],
-    "featured": false,
-    "links": []
-   },
-   {
     "id": "skillroute-ai",
-    "title": "Founder & AI Developer",
+    "title": "Founder & AI Engineer",
     "org": "SkillRoute AI",
     "date": "May 2025 – Present",
     "location": "Remote",
@@ -522,123 +503,54 @@ export const defaults: SiteContent = {
   "title": "Skills",
   "items": [
    {
-    "id": "geospatial-remote-sensing",
-    "title": "Geospatial & Remote Sensing",
+    "id": "geo",
+    "title": "Remote Sensing & Geospatial",
     "tags": [
+     "Google Earth Engine",
      "QGIS",
-     "Google Earth Engine (GEE)",
-     "Remote Sensing data",
-     "Landsat Processing"
+     "ArcGIS",
+     "MODIS LST",
+     "ERA5 / UTCI",
+     "Landsat & Sentinel"
     ]
    },
    {
-    "id": "ai-machine-learning",
-    "title": "AI & Machine Learning",
+    "id": "ai",
+    "title": "AI, NLP & LLMs",
     "tags": [
-     "Agentic AI Systems",
-     "RAG Pipelines",
-     "Multimodal Data Fusion",
-     "Amazon Bedrock",
-     "LLMs",
-     "Prompt Engineering",
      "PyTorch",
-     "Scikit-Learn",
-     "Time-Series Analysis"
+     "Scikit-learn",
+     "LLMs & RAG",
+     "OCR & NER",
+     "Agentic AI",
+     "Amazon Bedrock"
     ]
    },
    {
-    "id": "languages",
-    "title": "Languages",
+    "id": "swe",
+    "title": "Software Engineering",
     "tags": [
      "Python",
      "Java",
-     "JavaScript",
      "TypeScript",
      "SQL",
-     "C"
-    ]
-   },
-   {
-    "id": "frontend",
-    "title": "Frontend",
-    "tags": [
      "React.js",
-     "Next.js",
-     "HTML",
-     "CSS",
-     "Tailwind CSS",
-     "Framer Motion"
-    ]
-   },
-   {
-    "id": "backend",
-    "title": "Backend",
-    "tags": [
      "Node.js",
-     "Express",
-     "Spring Boot",
-     "REST APIs",
      "FastAPI",
-     "Streamlit"
+     "Spring Boot"
     ]
    },
    {
-    "id": "cloud-aws",
-    "title": "Cloud & AWS",
+    "id": "cloud",
+    "title": "Cloud & Data",
     "tags": [
      "AWS Lambda",
-     "Amazon S3",
-     "Amazon EC2",
-     "API Gateway",
+     "S3",
      "DynamoDB",
-     "Amazon Bedrock",
-     "CloudWatch",
-     "Cognito",
-     "AWS Amplify",
-     "SageMaker",
-     "IAM",
-     "VPC",
-     "Route 53"
-    ]
-   },
-   {
-    "id": "data-science",
-    "title": "Data Science",
-    "tags": [
-     "Machine Learning",
-     "Deep Learning",
-     "Pandas",
-     "NumPy",
-     "Matplotlib",
-     "Seaborn",
-     "TensorFlow",
-     "Power BI"
-    ]
-   },
-   {
-    "id": "tools-platforms",
-    "title": "Tools & Platforms",
-    "tags": [
-     "Git",
-     "GitHub",
-     "VS Code",
-     "Postman",
-     "Jupyter",
-     "Google Colab",
-     "Kaggle",
-     "Jira"
-    ]
-   },
-   {
-    "id": "soft-skills",
-    "title": "Soft Skills",
-    "tags": [
-     "Technical Documentation",
-     "Public Speaking",
-     "Interdisciplinary Collaboration",
-     "Teaching & Mentoring",
-     "Problem Solving",
-     "Team Lead"
+     "API Gateway",
+     "EC2",
+     "Git & GitHub",
+     "Jupyter / Colab"
     ]
    }
   ]
@@ -648,10 +560,10 @@ export const defaults: SiteContent = {
   "items": [
    {
     "id": "phd",
-    "title": "PhD (starting 2027)",
+    "title": "PhD, Computer Science & Information Systems",
     "org": "BITS Pilani, Hyderabad Campus",
-    "date": "2027 –",
-    "description": "Coursework from January 2027."
+    "date": "2026 –",
+    "description": "PhD scholar. Coursework from January 2027."
    },
    {
     "id": "btech",

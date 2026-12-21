@@ -82,8 +82,8 @@ export const Background = () => {
   const featured = items.filter(i => i.featured);
   const badges = items.filter(i => !i.featured);
   return (
-    <Section id="background" eyebrow="Foundations" title="Education, Skills & Certifications" edit="skills">
-      <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+    <Section id="background" eyebrow="Foundations" title="Education, Skills & Certifications">
+      <div className="grid gap-8 lg:grid-cols-2">
         <div>
           <div className="mb-4 flex items-center justify-between">
             <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground"><GraduationCap className="h-4 w-4" /> Education</h3>
@@ -98,17 +98,20 @@ export const Background = () => {
                 </div>
                 <p className="text-sm text-primary">{e.org}</p>
                 {e.description && <p className="mt-1 text-sm text-muted-foreground">{e.description}</p>}
-                <Gallery images={e.images} max={2} className="mt-3 max-w-[50%]" />
+                <Gallery images={e.images} variant="strip" max={2} className="mt-3 max-w-[40%]" />
               </li>
             ))}
           </ol>
         </div>
         <div>
-          <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Skills</h3>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Skills</h3>
+            <EditButton section="skills" />
+          </div>
+          <div className="space-y-3">
             {visible(skills.items).map(g => (
-              <div key={g.id} className="card-surface p-4">
-                <p className="mb-2 text-sm font-semibold">{g.title}</p>
+              <div key={g.id} className="card-surface p-4 sm:p-5">
+                <p className="mb-2.5 text-sm font-semibold">{g.title}</p>
                 <div className="flex flex-wrap gap-1.5">{g.tags?.map(t => <span key={t} className="chip">{t}</span>)}</div>
               </div>
             ))}

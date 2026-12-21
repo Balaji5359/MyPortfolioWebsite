@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Moon, Sun, FileText } from 'lucide-react';
+import { Menu, X, Moon, Sun, FileText, Linkedin, Github } from 'lucide-react';
 import { useSite } from '@/lib/content';
 import { media } from '@/lib/media';
 
 export const NAV = [
   { label: 'Research', href: '/#research', id: 'research' },
   { label: 'JRF Journey', href: '/jrf-experience' },
+  { label: 'PhD Journey', href: '/phd-journey' },
   { label: 'Publications', href: '/#publications', id: 'publications' },
   { label: 'Projects', href: '/#projects', id: 'projects' },
   { label: 'Blog', href: '/blog' },
@@ -65,28 +66,34 @@ const Header = () => {
           <span className="truncate font-serif text-lg font-semibold">{p.name}</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
           {NAV.map(n => (
             <NavLink key={n.label} item={n} active={isActive(n)}
-              className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive(n) ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`} />
+              className={`rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${isActive(n) ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`} />
           ))}
         </nav>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
+          {p.socials.filter(x => /linkedin|github/i.test(x.label)).map(x => (
+            <a key={x.label} href={x.url} target="_blank" rel="noopener noreferrer" aria-label={x.label}
+              className="hidden rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground sm:inline-flex">
+              {/linkedin/i.test(x.label) ? <Linkedin className="h-5 w-5" /> : <Github className="h-5 w-5" />}
+            </a>
+          ))}
           <button onClick={toggle} className="rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground" aria-label="Toggle dark mode">
             {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </button>
           <a href={p.cvUrl} target="_blank" rel="noopener noreferrer" className="btn-primary hidden px-3.5 py-2 sm:inline-flex">
             <FileText className="h-4 w-4" /> CV
           </a>
-          <button className="rounded-lg p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
+          <button className="rounded-lg p-2 xl:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
       {open && (
-        <div className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-background lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-background xl:hidden">
           <nav className="container-page flex flex-col py-4" aria-label="Mobile">
             {NAV.map(n => (
               <NavLink key={n.label} item={n} active={isActive(n)} onClick={() => setOpen(false)}
@@ -94,7 +101,10 @@ const Header = () => {
             ))}
             <a href="/#beyond" onClick={() => setOpen(false)} className="border-b border-border py-4 text-lg font-medium">Beyond research</a>
             <Link to="/resume" onClick={() => setOpen(false)} className="border-b border-border py-4 text-lg font-medium">Resume</Link>
-            <a href={p.cvUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6 py-3">
+            <div className="mt-6 flex flex-wrap gap-2">
+              {p.socials.map(x => <a key={x.label} href={x.url} target="_blank" rel="noopener noreferrer" className="btn-outline px-3 py-2">{x.label}</a>)}
+            </div>
+            <a href={p.cvUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 py-3">
               <FileText className="h-4 w-4" /> Download CV
             </a>
           </nav>

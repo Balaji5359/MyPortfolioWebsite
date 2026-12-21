@@ -15,7 +15,7 @@ const move = <T,>(arr: T[], i: number, d: number) => {
   const a = [...arr]; [a[i], a[j]] = [a[j], a[i]]; return a;
 };
 
-const UploadButton = ({ folder, accept, onDone, label = 'Upload' }: { folder: string; accept: string; onDone: (url: string) => void; label?: string }) => {
+export const UploadButton = ({ folder, accept, onDone, label = 'Upload' }: { folder: string; accept: string; onDone: (url: string) => void; label?: string }) => {
   const { upload } = useSite();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -54,7 +54,7 @@ export const FieldInput = ({ field, value, onChange, folder }: { field: Field; v
       return (
         <select className={inputCls} value={value ?? ''} onChange={e => onChange(e.target.value)}>
           <option value="">—</option>
-          {field.options!.map(o => <option key={o} value={o}>{o}</option>)}
+          {field.options!.map(o => <option key={o} value={o}>{field.labels?.[o] ?? o}</option>)}
         </select>
       );
     case 'image':

@@ -58,7 +58,7 @@ const Hero = () => {
 
         <div className="mt-10 card-surface p-6 sm:p-8">
           <p className="eyebrow mb-3">About</p>
-          <p className="text-base leading-relaxed text-foreground/85 sm:text-lg">{p.statement}</p>
+          <div className="space-y-4">{p.statement.split(/\n\s*\n/).map((t, i) => <p key={i} className="text-base leading-relaxed text-foreground/85 sm:text-lg">{t}</p>)}</div>
           <div className="mt-5 flex flex-wrap gap-2">{p.interests.map(t => <span key={t} className="chip-research">{t}</span>)}</div>
         </div>
       </div>

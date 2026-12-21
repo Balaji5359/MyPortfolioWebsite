@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Calendar, MapPin } from 'lucide-react';
-import Gallery from './Gallery';
+import { ArrowUpRight, Calendar, MapPin, Images } from 'lucide-react';
+import Gallery, { Lightbox } from './Gallery';
 import { media } from '@/lib/media';
 import type { Item, LinkItem } from '@/data/types';
 
@@ -23,11 +23,33 @@ export const Meta = ({ item }: { item: Item }) => (
 );
 
 /** General-purpose card for projects, events, talks, awards and activities. */
-const ItemCard = ({ item, showImages = true, clamp = true }: { item: Item; showImages?: boolean; clamp?: boolean }) => {
+const Cover = ({ item }: { item: Item }) => {
+  const [open, setOpen] = useState<number | null>(null);
+  const imgs = item.images!;
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(0)} className="group relative block aspect-[16/9] w-full overflow-hidden bg-muted">
+        <img src={media(imgs[0].src)} alt={imgs[0].caption || item.title} loading="lazy" decoding="async"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+        {imgs.length > 1 && (
+          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur">
+            <Images className="h-3.5 w-3.5" /> {imgs.length} photos
+          </span>
+        )}
+      </button>
+      {open !== null && <Lightbox images={imgs} index={open} onClose={() => setOpen(null)} />}
+    </>
+  );
+};
+
+const ItemCard = ({ item, layout = 'cover', clamp = true }: { item: Item; layout?: 'cover' | 'mosaic' | 'none'; clamp?: boolean }) => {
   const [more, setMore] = useState(false);
+  const hasImgs = !!item.images?.length;
   const long = (item.description?.length || 0) > 220;
   return (
-    <article className="card-surface flex h-full flex-col gap-3 p-5">
+    <article className="card-surface flex h-full flex-col overflow-hidden">
+      {layout === 'cover' && hasImgs && <Cover item={item} />}
+      <div className="flex flex-1 flex-col gap-3 p-5">
       <div className="flex items-start gap-3">
         {item.image && <img src={media(item.image)} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-lg border border-border bg-white object-contain p-1" />}
         <div className="min-w-0 flex-1">
@@ -50,13 +72,14 @@ const ItemCard = ({ item, showImages = true, clamp = true }: { item: Item; showI
         </ul>
       )}
       {item.video && <video src={media(item.video)} controls preload="none" className="w-full rounded-lg bg-black" />}
-      {showImages && <Gallery images={item.images} />}
+      {layout === 'mosaic' && <Gallery images={item.images} />}
       {!!item.tags?.length && (
         <div className="flex flex-wrap gap-1.5">{item.tags.slice(0, 8).map(t => <span key={t} className="chip">{t}</span>)}</div>
       )}
       {!!item.links?.length && (
         <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-1">{item.links.map(l => <LinkPill key={l.url + l.label} l={l} />)}</div>
       )}
+      </div>
     </article>
   );
 };
