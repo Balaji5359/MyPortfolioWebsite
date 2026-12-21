@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
-import { X, Plus, Trash2 } from 'lucide-react';
+import { X, Plus, Trash2, ImagePlus, Link2 } from 'lucide-react';
 import { addCard, updateCard } from '@/lib/jrfApi';
+import AutoTextarea from './AutoTextarea';
+import { toDisplayUrl, compressImage, imagesSizeKB } from '@/lib/jrfImages';
 
 interface Resource { label: string; url: string; type: 'link' | 'doc' | 'sheet' | 'github' | 'drive'; }
 interface Task { task: string; subtasks: string[]; }
@@ -22,7 +24,8 @@ const empty = (): CardData => ({
 });
 
 const CardForm = ({ passkey, existing, onSaved, onClose }: Props) => {
-  const [form, setForm] = useState<CardData>(existing ? { ...existing } : empty());
+  const [form, setForm] = useState<CardData>(existing ? { ...empty(), ...existing } : empty());
+  const [imgUrl, setImgUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -61,6 +64,32 @@ const CardForm = ({ passkey, existing, onSaved, onClose }: Props) => {
     const r = [...(form.resources || [])]; r[i] = { ...r[i], [k]: v }; set('resources', r);
   };
   const removeRes = (i: number) => set('resources', (form.resources || []).filter((_, j) => j !== i));
+
+  // Photos
+  const addImageUrl = () => {
+    if (!imgUrl.trim()) return;
+    set('images', [...(form.images || []), { url: toDisplayUrl(imgUrl), caption: '' }]);
+    setImgUrl('');
+  };
+  const addImageFiles = async (files: FileList | null) => {
+    if (!files) return;
+    const added: { url: string; caption: string }[] = [];
+    for (const f of Array.from(files)) {
+      try { added.push({ url: await compressImage(f), caption: '' }); }
+      catch { setError(`Could not add ${f.name}`); }
+    }
+    set('images', [...(form.images || []), ...added]);
+  };
+  const setImgCaption = (i: number, v: string) => {
+    const im = [...(form.images || [])]; im[i] = { ...im[i], caption: v }; set('images', im);
+  };
+  const moveImg = (i: number, d: number) => {
+    const im = [...(form.images || [])]; const j = i + d;
+    if (j < 0 || j >= im.length) return;
+    [im[i], im[j]] = [im[j], im[i]]; set('images', im);
+  };
+  const removeImg = (i: number) => set('images', (form.images || []).filter((_, j) => j !== i));
+  const photoKB = imagesSizeKB(form.images);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -104,7 +133,8 @@ const CardForm = ({ passkey, existing, onSaved, onClose }: Props) => {
           </div>
           <div>
             <label className={labelCls}>Summary</label>
-            <textarea className={inputCls} rows={3} placeholder="Brief summary of this month..." value={form.summary || ''} onChange={e => set('summary', e.target.value)} />
+            <AutoTextarea className={inputCls} minRows={6} placeholder="What you did this month. Press Enter twice for a new paragraph." value={form.summary || ''} onChange={e => set('summary', e.target.value)} />
+            <p className="text-xs text-gray-400 mt-1">{(form.summary || '').trim().split(/\s+/).filter(Boolean).length} words</p>
           </div>
 
           {/* Tasks */}
@@ -117,13 +147,13 @@ const CardForm = ({ passkey, existing, onSaved, onClose }: Props) => {
               {(form.tasks || []).map((t, i) => (
                 <div key={i} className="border border-gray-100 dark:border-gray-800 rounded-lg p-3">
                   <div className="flex gap-2 mb-2">
-                    <input className={inputCls} placeholder="Task description" value={t.task} onChange={e => setTask(i, e.target.value)} />
+                    <AutoTextarea className={inputCls} placeholder="Task description" value={t.task} onChange={e => setTask(i, e.target.value)} />
                     <button type="button" onClick={() => removeTask(i)}><Trash2 className="h-4 w-4 text-red-400" /></button>
                   </div>
                   <div className="pl-4 space-y-1">
                     {t.subtasks.map((s, j) => (
                       <div key={j} className="flex gap-2">
-                        <input className={inputCls} placeholder="Subtask" value={s} onChange={e => setSubtask(i, j, e.target.value)} />
+                        <AutoTextarea className={inputCls} placeholder="Subtask" value={s} onChange={e => setSubtask(i, j, e.target.value)} />
                         <button type="button" onClick={() => removeSubtask(i, j)}><X className="h-3 w-3 text-red-400" /></button>
                       </div>
                     ))}
@@ -143,7 +173,7 @@ const CardForm = ({ passkey, existing, onSaved, onClose }: Props) => {
             <div className="space-y-2">
               {(form.highlights || []).map((h, i) => (
                 <div key={i} className="flex gap-2">
-                  <input className={inputCls} placeholder="Highlight or milestone" value={h} onChange={e => setHL(i, e.target.value)} />
+                  <AutoTextarea className={inputCls} placeholder="Highlight or milestone" value={h} onChange={e => setHL(i, e.target.value)} />
                   <button type="button" onClick={() => removeHL(i)}><Trash2 className="h-4 w-4 text-red-400" /></button>
                 </div>
               ))}
@@ -172,6 +202,50 @@ const CardForm = ({ passkey, existing, onSaved, onClose }: Props) => {
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* Photos */}
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <label className={labelCls}>Photos</label>
+              <span className={`text-xs ${photoKB > 300 ? 'text-red-500 font-semibold' : 'text-gray-400'}`}>
+                {photoKB} KB stored{photoKB > 300 ? ' — too large, use Drive links instead of uploads' : ''}
+              </span>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-2 mb-3">
+              <div className="flex gap-2 flex-1">
+                <input className={inputCls} placeholder="Paste image link (Google Drive 'Anyone with the link', or any https image URL)"
+                  value={imgUrl} onChange={e => setImgUrl(e.target.value)}
+                  onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addImageUrl(); } }} />
+                <button type="button" onClick={addImageUrl}
+                  className="px-3 rounded-lg border border-gray-200 dark:border-gray-700 text-xs font-semibold flex items-center gap-1 hover:bg-gray-50 dark:hover:bg-gray-800 whitespace-nowrap">
+                  <Link2 className="h-3.5 w-3.5" /> Add link
+                </button>
+              </div>
+              <label className="px-3 py-2 rounded-lg border border-dashed border-emerald-300 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer hover:bg-emerald-50 dark:hover:bg-emerald-900/20 whitespace-nowrap">
+                <ImagePlus className="h-3.5 w-3.5" /> Upload from device
+                <input type="file" accept="image/*" multiple className="hidden"
+                  onChange={e => { addImageFiles(e.target.files); e.target.value = ''; }} />
+              </label>
+            </div>
+            {(form.images || []).length > 0 && (
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {(form.images || []).map((im, i) => (
+                  <div key={i} className="border border-gray-100 dark:border-gray-800 rounded-lg overflow-hidden">
+                    <div className="relative aspect-video bg-gray-100 dark:bg-gray-800">
+                      <img src={im.url} alt={im.caption || `Photo ${i + 1}`} className="w-full h-full object-cover" />
+                      <div className="absolute top-1 right-1 flex gap-1">
+                        <button type="button" onClick={() => moveImg(i, -1)} className="bg-white/90 rounded px-1.5 text-xs" title="Move left">←</button>
+                        <button type="button" onClick={() => moveImg(i, 1)} className="bg-white/90 rounded px-1.5 text-xs" title="Move right">→</button>
+                        <button type="button" onClick={() => removeImg(i)} className="bg-white/90 rounded p-1" title="Remove"><Trash2 className="h-3 w-3 text-red-500" /></button>
+                      </div>
+                    </div>
+                    <input className="w-full px-2 py-1.5 text-xs bg-transparent focus:outline-none" placeholder="Caption"
+                      value={im.caption} onChange={e => setImgCaption(i, e.target.value)} />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {error && <p className="text-red-500 text-sm">{error}</p>}
