@@ -5,6 +5,7 @@ import { useSite } from '@/lib/content';
 import { media } from '@/lib/media';
 
 export const NAV = [
+  { label: 'Home', href: '/', id: 'home' },
   { label: 'Research', href: '/#research', id: 'research' },
   { label: 'JRF Journey', href: '/jrf-experience' },
   { label: 'PhD Journey', href: '/phd-journey' },
@@ -55,20 +56,26 @@ const Header = () => {
 
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; }, [open]);
 
-  const isActive = (n: typeof NAV[number]) => (n.id ? n.id === activeId : pathname.startsWith(n.href));
+  const isActive = (n: typeof NAV[number]) =>
+    n.href === '/' ? pathname === '/' && (activeId === 'home' || activeId === '') : n.id ? n.id === activeId : pathname.startsWith(n.href);
+  /** Logo and Home always go to the top of the home page, even when already there. */
+  const goHome = () => {
+    setOpen(false);
+    if (pathname === '/') { window.history.replaceState(null, '', '/'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  };
   const p = content.profile;
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 h-16 transition-all ${scrolled || open ? 'border-b border-border bg-background/90 backdrop-blur-md' : 'bg-transparent'}`}>
       <div className="container-page flex h-full items-center justify-between gap-4">
-        <Link to="/" className="flex min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
+        <Link to="/" className="flex min-w-0 items-center gap-2.5" onClick={goHome}>
           <img src={media('images/site/mywesitelogo.webp')} alt="" className="h-8 w-8 rounded-lg object-contain" />
           <span className="truncate font-serif text-lg font-semibold">{p.name}</span>
         </Link>
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
           {NAV.map(n => (
-            <NavLink key={n.label} item={n} active={isActive(n)}
+            <NavLink key={n.label} item={n} active={isActive(n)} onClick={n.href === '/' ? goHome : undefined}
               className={`rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${isActive(n) ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`} />
           ))}
         </nav>
@@ -96,7 +103,7 @@ const Header = () => {
         <div className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-background xl:hidden">
           <nav className="container-page flex flex-col py-4" aria-label="Mobile">
             {NAV.map(n => (
-              <NavLink key={n.label} item={n} active={isActive(n)} onClick={() => setOpen(false)}
+              <NavLink key={n.label} item={n} active={isActive(n)} onClick={n.href === '/' ? goHome : () => setOpen(false)}
                 className={`border-b border-border py-4 text-lg font-medium ${isActive(n) ? 'text-primary' : ''}`} />
             ))}
             <a href="/#beyond" onClick={() => setOpen(false)} className="border-b border-border py-4 text-lg font-medium">Beyond research</a>

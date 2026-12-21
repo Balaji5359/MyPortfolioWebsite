@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
-import { ContentProvider } from '@/lib/content';
+import { ContentProvider, useSite } from '@/lib/content';
 import Header from '@/components/site/Header';
 import Footer from '@/components/site/Footer';
 import { AdminLayer } from '@/components/admin/Admin';
@@ -27,6 +27,12 @@ const ScrollManager = () => {
 
 const Layout = () => {
   const { pathname } = useLocation();
+  const { ready } = useSite();
+  if (!ready) return (
+    <div className="flex min-h-screen items-center justify-center" aria-busy="true" aria-label="Loading">
+      <div className="h-9 w-9 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+    </div>
+  );
   return (
     <div className="flex min-h-screen flex-col">
       <Header />

@@ -20,6 +20,8 @@ interface Ctx {
   saveRaw: (key: string, data: unknown) => Promise<void>;
   removeRaw: (key: string) => Promise<void>;
   loaded: boolean;
+  /** True once content to show is known (cached or fetched). */
+  ready: boolean;
   loginOpen: boolean;
   setLoginOpen: (v: boolean) => void;
 }
@@ -29,28 +31,45 @@ const KEY = 'pf_admin_key';
 
 const readKey = () => { try { return sessionStorage.getItem(KEY) || ''; } catch { return ''; } };
 
+/** Last content from the API, kept in the browser so a refresh shows it instantly instead of the built-in defaults. */
+const CACHE = 'pf_content_v1';
+const readCache = (): Record<string, unknown> | null => {
+  try { const v = localStorage.getItem(CACHE); return v ? JSON.parse(v) : null; } catch { return null; }
+};
+const writeCache = (s: Record<string, unknown>) => { try { localStorage.setItem(CACHE, JSON.stringify(s)); } catch { /* storage full or blocked */ } };
+const merge = (s: Record<string, unknown>): SiteContent => {
+  const next = { ...defaults } as Record<string, unknown>;
+  for (const [k, v] of Object.entries(s)) if (k in defaults && v) next[k] = v;
+  return next as SiteContent;
+};
+const cached = readCache();
+
 export const ContentProvider = ({ children }: { children: ReactNode }) => {
-  const [content, setContent] = useState<SiteContent>(defaults);
+  const [content, setContent] = useState<SiteContent>(() => (cached ? merge(cached) : defaults));
   const [passkey, setPasskey] = useState(readKey);
   const [editing, setEditing] = useState<SectionKey | null>(null);
   const [loginOpen, setLoginOpen] = useState(false);
-  const [raw, setRaw] = useState<Record<string, unknown>>({});
+  const [raw, setRaw] = useState<Record<string, unknown>>(() => cached || {});
   const [loaded, setLoaded] = useState(false);
+  // Show the page as soon as we have cached content; otherwise wait for the API (max 4 s, then built-in content).
+  const [ready, setReady] = useState(!!cached);
 
   useEffect(() => {
+    const t = setTimeout(() => setReady(true), 4000);
     getContent()
       .then(res => {
         const s = res?.sections || {};
         setRaw(s);
-        setContent(prev => {
-          const next = { ...prev } as Record<string, unknown>;
-          for (const [k, v] of Object.entries(s)) if (k in prev && v) next[k] = v;
-          return next as SiteContent;
-        });
+        setContent(merge(s));
+        writeCache(s);
       })
       .catch(() => { /* site works with built-in content */ })
-      .finally(() => setLoaded(true));
+      .finally(() => { setLoaded(true); setReady(true); clearTimeout(t); });
+    return () => clearTimeout(t);
   }, []);
+
+  // Keep the browser copy in step with admin edits.
+  useEffect(() => { if (loaded) writeCache(raw); }, [raw, loaded]);
 
   const login = useCallback(async (pk: string) => {
     const res = await callApi<{ valid: boolean }>({ action: 'verify_passkey', passkey: pk });
@@ -69,11 +88,13 @@ export const ContentProvider = ({ children }: { children: ReactNode }) => {
   const save = useCallback(async <K extends SectionKey>(section: K, data: SiteContent[K]) => {
     await saveContent(passkey, section, data);
     setContent(prev => ({ ...prev, [section]: data }));
+    setRaw(prev => ({ ...prev, [section]: data }));
   }, [passkey]);
 
   const reset = useCallback(async (section: SectionKey) => {
     await resetContent(passkey, section);
     setContent(prev => ({ ...prev, [section]: defaults[section] }));
+    setRaw(prev => { const n = { ...prev }; delete n[section]; return n; });
   }, [passkey]);
 
   const saveRaw = useCallback(async (key: string, data: unknown) => {
@@ -91,8 +112,8 @@ export const ContentProvider = ({ children }: { children: ReactNode }) => {
   const value = useMemo<Ctx>(() => ({
     content, isAdmin: !!passkey, passkey, login, logout, save, reset, upload,
     editing, openEditor: setEditing, closeEditor: () => setEditing(null), loginOpen, setLoginOpen,
-    raw, saveRaw, removeRaw, loaded,
-  }), [content, passkey, login, logout, save, reset, upload, editing, loginOpen, raw, saveRaw, removeRaw, loaded]);
+    raw, saveRaw, removeRaw, loaded, ready,
+  }), [content, passkey, login, logout, save, reset, upload, editing, loginOpen, raw, saveRaw, removeRaw, loaded, ready]);
 
   return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>;
 };
