@@ -90,9 +90,9 @@ const Blog = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="bg-muted/30">
       {/* Top bar */}
-      <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-10">
+      <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-16 z-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3">
           <Link
             to="/"
@@ -108,7 +108,7 @@ const Blog = () => {
         {/* Header */}
         <header className="text-center mb-10 sm:mb-14">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            R Balaji — <span className="gradient-text">Technical Blog</span>
+            R Balaji — <span className="text-primary">Technical Blog</span>
           </h1>
           <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             Writing about AI Engineering, Amazon Bedrock, Agentic AI, AWS architecture, and building

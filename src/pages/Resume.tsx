@@ -21,9 +21,9 @@ const Resume = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="bg-muted/30">
       {/* ── Top bar ── */}
-      <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-10">
+      <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-16 z-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
           <Link
             to="/"
@@ -34,7 +34,7 @@ const Resume = () => {
           </Link>
           <div className="flex gap-2">
             <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-              <Button size="sm" className="hero-btn gap-1.5 text-xs">
+              <Button size="sm" className="gap-1.5 text-xs">
                 <Download className="h-3.5 w-3.5" /> Download PDF
               </Button>
             </a>

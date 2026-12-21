@@ -1,38 +1,62 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
+import { ContentProvider } from '@/lib/content';
+import Header from '@/components/site/Header';
+import Footer from '@/components/site/Footer';
+import { AdminLayer } from '@/components/admin/Admin';
+import Index from './pages/Index';
 
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-import My_AWS_Activities_World from "@/components/My_AWS_Activities_World.tsx";
-import Resume from "./pages/Resume";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import JRFExperience from "./pages/JRFExperience";
+const JRFExperience = lazy(() => import('./pages/JRFExperience'));
+const Resume = lazy(() => import('./pages/Resume'));
+const Blog = lazy(() => import('./pages/Blog'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
-const queryClient = new QueryClient();
+/** Scroll to top on page change, or to the #section in the URL. */
+const ScrollManager = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const go = () => document.getElementById(hash.slice(1))?.scrollIntoView();
+      requestAnimationFrame(go); setTimeout(go, 300);
+    } else window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+};
+
+const Layout = () => {
+  const { pathname } = useLocation();
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Header />
+      <main className={`flex-1 ${pathname === '/' ? '' : 'pt-16'}`}>
+        <Suspense fallback={<div className="flex justify-center py-32"><div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" /></div>}>
+          <Outlet />
+        </Suspense>
+      </main>
+      <Footer />
+      <AdminLayer />
+    </div>
+  );
+};
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/"               element={<Index />} />
-          <Route path="/aws-activities" element={<My_AWS_Activities_World />} />
+  <ContentProvider>
+    <BrowserRouter>
+      <ScrollManager />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Index />} />
           <Route path="/jrf-experience" element={<JRFExperience />} />
-          <Route path="/resume"         element={<Resume />} />
-          <Route path="/blog"           element={<Blog />} />
-          <Route path="/blog/:slug"     element={<BlogPost />} />
-          {/* Catch-all */}
-          <Route path="*"              element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+          <Route path="/resume" element={<Resume />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/aws-activities" element={<Navigate to="/#beyond" replace />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  </ContentProvider>
 );
 
 export default App;

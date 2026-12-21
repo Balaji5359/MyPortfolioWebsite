@@ -98,9 +98,9 @@ const BlogPost = () => {
   const nextPost = postIdx < blogPosts.length - 1 ? blogPosts[postIdx + 1] : null;
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="bg-muted/30">
       {/* Top bar */}
-      <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-10">
+      <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-16 z-10">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-3">
           <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">
             <ArrowLeft className="h-4 w-4" /> Back to Blog

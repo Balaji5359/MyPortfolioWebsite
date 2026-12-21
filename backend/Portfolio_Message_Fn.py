@@ -17,11 +17,7 @@ MEDIA_PREFIX = "portfolio/"
 MEDIA_BASE_URL = f"https://{MEDIA_BUCKET}.s3.ap-south-1.amazonaws.com/"
 MAX_UPLOAD_BYTES = 50 * 1024 * 1024
 ALLOWED_TYPES = ('image/', 'video/', 'application/pdf')
-SECTIONS = {
-    'profile', 'research', 'phd', 'publications', 'experience', 'projects',
-    'skills', 'education', 'certifications', 'talks', 'events', 'hackathons',
-    'activities', 'blog', 'contact',
-}
+SECTION_RE = re.compile(r'^[a-z0-9-]{1,40}$')   # e.g. profile, research, projects, awsjourney
 
 CORS_HEADERS = {
     'Access-Control-Allow-Origin': '*',
@@ -134,7 +130,7 @@ def lambda_handler(event, context):
         if not passkey_ok(event):
             return respond(403, {'error': 'Invalid passkey'})
         section = event.get('section')
-        if section not in SECTIONS:
+        if not section or not SECTION_RE.match(section):
             return respond(400, {'error': 'Unknown section'})
         data = json.dumps(event.get('data'))
         if len(data.encode()) > 350_000:

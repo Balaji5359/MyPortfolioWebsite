@@ -2,11 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FlaskConical, Plus, Lock, Unlock, ArrowLeft, RefreshCw } from 'lucide-react';
 import { getAllCards } from '@/lib/jrfApi';
-import PasskeyModal from '@/components/jrf/PasskeyModal';
+import { useSite } from '@/lib/content';
 import CardForm from '@/components/jrf/CardForm';
 import MonthCard from '@/components/jrf/MonthCard';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 
 interface CardData {
   monthId: string; title: string; period: string; summary: string;
@@ -19,9 +17,7 @@ interface CardData {
 const JRFExperience = () => {
   const [cards, setCards] = useState<CardData[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [passkey, setPasskey] = useState('');
-  const [showPasskey, setShowPasskey] = useState(false);
+  const { isAdmin, passkey, logout, setLoginOpen } = useSite();
   const [showForm, setShowForm] = useState(false);
   const [editCard, setEditCard] = useState<CardData | null>(null);
 
@@ -36,13 +32,7 @@ const JRFExperience = () => {
 
   useEffect(() => { fetchCards(); }, []);
 
-  const handlePasskeySuccess = (pk: string) => {
-    setPasskey(pk);
-    setIsAdmin(true);
-    setShowPasskey(false);
-  };
-
-  const handleLock = () => { setIsAdmin(false); setPasskey(''); };
+  const handleLock = logout;
 
   const handleSaved = () => {
     setShowForm(false);
@@ -51,9 +41,8 @@ const JRFExperience = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
-      <Header />
-      <main className="pt-24 pb-16 px-4">
+    <div className="bg-muted/30">
+      <div className="pt-10 pb-16 px-4">
         <div className="container mx-auto max-w-4xl">
 
           {/* Page Header */}
@@ -71,7 +60,7 @@ const JRFExperience = () => {
                     British Academy (UK) Funded
                   </span>
                 </div>
-                <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-2">
+                <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight mb-2">
                   JRF Research Journey
                 </h1>
                 <p className="text-gray-600 dark:text-gray-400 text-base max-w-xl">
@@ -97,7 +86,7 @@ const JRFExperience = () => {
                     </button>
                   </>
                 ) : (
-                  <button onClick={() => setShowPasskey(true)}
+                  <button onClick={() => setLoginOpen(true)}
                     className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-700 text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
                     <Lock className="h-4 w-4 text-gray-400" /> Admin
                   </button>
@@ -107,7 +96,7 @@ const JRFExperience = () => {
           </div>
 
           {/* Stats bar */}
-          <div className="grid grid-cols-3 gap-4 mb-8">
+          <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-8">
             {[
               { label: 'Months Logged', value: cards.length },
               { label: 'Total Tasks', value: cards.reduce((a, c) => a + (c.tasks?.length || 0), 0) },
@@ -152,19 +141,11 @@ const JRFExperience = () => {
             </div>
           )}
         </div>
-      </main>
-      <Footer />
-
-      {showPasskey && (
-        <PasskeyModal
-          onSuccess={handlePasskeySuccess}
-          onClose={() => setShowPasskey(false)}
-        />
-      )}
+      </div>
       {showForm && (
         <CardForm
           passkey={passkey}
-          existing={editCard || undefined}
+          existing={(editCard || undefined) as any}
           onSaved={handleSaved}
           onClose={() => { setShowForm(false); setEditCard(null); }}
         />

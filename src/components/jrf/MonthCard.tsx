@@ -1,3 +1,4 @@
+import { media } from '@/lib/media';
 import { useState, useEffect } from 'react';
 import { ChevronDown, ChevronUp, ExternalLink, Pencil, Trash2, Star, CheckSquare, Link2, FileText, Sheet, Github, FolderOpen, Images, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { deleteCard } from '@/lib/jrfApi';
@@ -182,7 +183,7 @@ const MonthCard = ({ card, isAdmin, passkey, onEdit, onDeleted, index }: Props) 
                 {images.map((im, i) => (
                   <button key={i} type="button" onClick={() => setViewer(i)}
                     className="group relative overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-800 aspect-video focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <img src={im.url} alt={im.caption || `${card.title} photo ${i + 1}`} loading="lazy"
+                    <img src={media(im.url)} alt={im.caption || `${card.title} photo ${i + 1}`} loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
                     {im.caption && (
                       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent text-white text-xs px-2 pt-6 pb-1.5 text-left line-clamp-2">
@@ -229,7 +230,7 @@ const MonthCard = ({ card, isAdmin, passkey, onEdit, onDeleted, index }: Props) 
                   </button>
                 </>
               )}
-              <img src={images[viewer].url} alt={images[viewer].caption || ''} onClick={e => e.stopPropagation()}
+              <img src={media(images[viewer].url)} alt={images[viewer].caption || ''} onClick={e => e.stopPropagation()}
                 className="max-h-[80vh] max-w-full rounded-lg shadow-2xl object-contain" />
               <p className="text-white/90 text-sm mt-3 text-center max-w-2xl">
                 {images[viewer].caption} <span className="text-white/50 ml-2">{viewer + 1} / {images.length}</span>
