@@ -50,18 +50,20 @@ export interface JourneyConfig {
   intro: string;
   folder: string;            // S3 upload folder
   emptyText: string;
+  /** First month of this journey; every month from here to today is shown automatically. */
+  start: string;
 }
 
 export const JOURNEYS: Record<'jrf' | 'phd', JourneyConfig> = {
   jrf: {
     kind: 'jrf', prefix: 'jrf-', title: 'JRF Journey', badge: 'BREATHE · British Academy funded', folder: 'jrf-journey',
     intro: 'A month-by-month record of my work as a Junior Research Fellow on the BREATHE project at BITS Pilani, Hyderabad Campus: tasks, milestones, meetings, photos and documents.',
-    emptyText: 'Monthly JRF updates will appear here.',
+    emptyText: 'Monthly JRF updates will appear here.', start: '2026-09',
   },
   phd: {
     kind: 'phd', prefix: 'phd-', title: 'PhD Journey', badge: 'Computer Science & Information Systems', folder: 'phd-journey',
     intro: 'A month-by-month record of my PhD at BITS Pilani, Hyderabad Campus: coursework, research, papers, conferences, trainings, photos and documents.',
-    emptyText: 'The first month will appear here in January 2027.',
+    emptyText: 'The first month will appear here in January 2027.', start: '2026-12',
   },
 };
 
@@ -137,4 +139,18 @@ export const monthLabel = (id: string) => {
   const m = id.match(/^(\d{4})-(\d{2})/);
   if (!m) return id;
   return new Date(Number(m[1]), Number(m[2]) - 1, 1).toLocaleString('en-GB', { month: 'long', year: 'numeric' });
+};
+
+export const currentMonthId = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+
+/** All month ids from `start` up to this month, newest first. */
+export const monthsSince = (start: string, until = currentMonthId()) => {
+  const out: string[] = [];
+  let [y, m] = start.split('-').map(Number);
+  const [ey, em] = until.split('-').map(Number);
+  while (y < ey || (y === ey && m <= em)) {
+    out.push(`${y}-${String(m).padStart(2, '0')}`);
+    m++; if (m > 12) { m = 1; y++; }
+  }
+  return out.reverse();
 };

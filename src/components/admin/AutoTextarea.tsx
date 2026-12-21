@@ -1,10 +1,10 @@
-import { useEffect, useRef, TextareaHTMLAttributes } from 'react';
+import { forwardRef, useEffect, useRef, TextareaHTMLAttributes } from 'react';
 
 type Props = TextareaHTMLAttributes<HTMLTextAreaElement> & { minRows?: number };
 
 /** Textarea that grows with its content, and can still be resized by dragging. */
-const AutoTextarea = ({ minRows = 1, className = '', value, onChange, ...rest }: Props) => {
-  const ref = useRef<HTMLTextAreaElement>(null);
+const AutoTextarea = forwardRef<HTMLTextAreaElement, Props>(({ minRows = 1, className = '', value, onChange, ...rest }, outer) => {
+  const ref = useRef<HTMLTextAreaElement | null>(null);
 
   const fit = () => {
     const el = ref.current;
@@ -17,7 +17,11 @@ const AutoTextarea = ({ minRows = 1, className = '', value, onChange, ...rest }:
 
   return (
     <textarea
-      ref={ref}
+      ref={el => {
+        ref.current = el;
+        if (typeof outer === 'function') outer(el);
+        else if (outer) outer.current = el;
+      }}
       rows={minRows}
       value={value}
       onChange={e => { onChange?.(e); fit(); }}
@@ -25,6 +29,7 @@ const AutoTextarea = ({ minRows = 1, className = '', value, onChange, ...rest }:
       {...rest}
     />
   );
-};
+});
+AutoTextarea.displayName = 'AutoTextarea';
 
 export default AutoTextarea;

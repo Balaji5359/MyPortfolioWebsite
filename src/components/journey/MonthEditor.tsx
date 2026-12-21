@@ -3,6 +3,7 @@ import { X, Plus, Trash2, ArrowUp, ArrowDown, ChevronDown, Loader2, Heading, Ali
   Images, ImageIcon, FileText, Link2 } from 'lucide-react';
 import AutoTextarea from '@/components/admin/AutoTextarea';
 import { FieldInput, inputCls, UploadButton } from '@/components/admin/Fields';
+import { RichTextEditor } from './RichText';
 import { useSite } from '@/lib/content';
 import { ACTIVITY_KINDS, BLOCK_LABELS, DOC_KINDS, emptyBlock, monthKey, monthLabel, normaliseId, type Block, type BlockType, type JourneyMonth, type JourneyConfig } from '@/lib/journey';
 import { media } from '@/lib/media';
@@ -19,7 +20,7 @@ const BlockEditor = ({ b, set, folder: FOLDER }: { b: Block; set: (b: Block) => 
     case 'heading':
       return <input className={inputCls} placeholder="Heading" value={b.text} onChange={e => up({ text: e.target.value })} />;
     case 'text': case 'note':
-      return <AutoTextarea className={inputCls} minRows={4} placeholder="Write here. A blank line starts a new paragraph." value={b.text} onChange={e => up({ text: e.target.value })} />;
+      return <RichTextEditor value={b.text} onChange={v => up({ text: v })} placeholder="Write here. Use the toolbar for bold, bullet points and links." />;
     case 'highlights':
       return <AutoTextarea className={inputCls} minRows={3} placeholder="One highlight per line" value={b.items.join('\n')} onChange={e => up({ items: e.target.value.split('\n') })} />;
     case 'tasks':
@@ -52,7 +53,7 @@ const BlockEditor = ({ b, set, folder: FOLDER }: { b: Block; set: (b: Block) => 
           <div className="space-y-1 sm:col-span-2"><p className={label}>Title</p><input className={inputCls} value={b.title} onChange={e => up({ title: e.target.value })} /></div>
           <div className="space-y-1"><p className={label}>Place / venue</p><input className={inputCls} value={b.place || ''} onChange={e => up({ place: e.target.value })} /></div>
           <div className="space-y-1"><p className={label}>Link</p><input className={inputCls} value={b.link || ''} onChange={e => up({ link: e.target.value })} placeholder="https://" /></div>
-          <div className="space-y-1 sm:col-span-2"><p className={label}>Description</p><AutoTextarea className={inputCls} minRows={2} value={b.description || ''} onChange={e => up({ description: e.target.value })} /></div>
+          <div className="space-y-1 sm:col-span-2"><p className={label}>Description</p><RichTextEditor minRows={3} value={b.description || ''} onChange={v => up({ description: v })} /></div>
           <div className="space-y-1 sm:col-span-2"><p className={label}>Photos</p>
             <FieldInput field={{ key: 'images', label: '', type: 'images' }} folder={FOLDER} value={b.images} onChange={v => up({ images: v })} /></div>
         </div>
@@ -115,11 +116,11 @@ const BlockEditor = ({ b, set, folder: FOLDER }: { b: Block; set: (b: Block) => 
   }
 };
 
-const MonthEditor = ({ cfg, existing, takenIds, onClose }: { cfg: JourneyConfig; existing?: JourneyMonth; takenIds: string[]; onClose: () => void }) => {
+const MonthEditor = ({ cfg, existing, initialId, takenIds, onClose }: { cfg: JourneyConfig; existing?: JourneyMonth; initialId?: string; takenIds: string[]; onClose: () => void }) => {
   const { saveRaw } = useSite();
   const now = new Date();
   const [m, setM] = useState<JourneyMonth>(existing ? structuredClone(existing) : {
-    id: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`, period: '', title: '', summary: '', focus: [], blocks: [emptyBlock('text')],
+    id: initialId || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`, period: initialId ? monthLabel(initialId) : '', title: '', summary: '', focus: [], blocks: [emptyBlock('text')],
   });
   const [open, setOpen] = useState<string | null>(m.blocks[0]?.id ?? null);
   const [adding, setAdding] = useState(false);
@@ -145,9 +146,9 @@ const MonthEditor = ({ cfg, existing, takenIds, onClose }: { cfg: JourneyConfig;
 
   return (
     <div className="fixed inset-0 z-[60] flex items-stretch justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-4">
-      <div className="flex h-full w-full max-w-3xl flex-col bg-background shadow-2xl sm:h-[94vh] sm:rounded-2xl">
+      <div className="flex h-full w-full max-w-5xl flex-col bg-background shadow-2xl sm:h-[94vh] sm:rounded-2xl">
         <div className="flex items-center justify-between border-b border-border px-4 py-3 sm:px-6">
-          <div><p className="eyebrow">{cfg.title}</p><h2 className="text-lg font-semibold">{existing ? 'Edit month' : 'New month'}</h2></div>
+          <div><p className="eyebrow">{cfg.title}</p><h2 className="text-lg font-semibold">{existing ? `Edit ${existing.period}` : initialId ? `Write ${monthLabel(initialId)}` : 'New month'}</h2></div>
           <button onClick={onClose} className="rounded-lg p-2 hover:bg-muted" aria-label="Close"><X className="h-5 w-5" /></button>
         </div>
 
@@ -159,8 +160,8 @@ const MonthEditor = ({ cfg, existing, takenIds, onClose }: { cfg: JourneyConfig;
               <input className={inputCls} value={m.period} onChange={e => setM({ ...m, period: e.target.value })} placeholder={monthLabel(m.id)} /></div>
             <div className="space-y-1 sm:col-span-2"><p className={label}>Title</p>
               <input className={inputCls} value={m.title} onChange={e => setM({ ...m, title: e.target.value })} placeholder="What this month was about" /></div>
-            <div className="space-y-1 sm:col-span-2"><p className={label}>Summary</p>
-              <AutoTextarea className={inputCls} minRows={3} value={m.summary} onChange={e => setM({ ...m, summary: e.target.value })} placeholder="Two or three sentences shown on the month card" /></div>
+            <div className="space-y-1 sm:col-span-2"><p className={label}>Month summary</p>
+              <RichTextEditor minRows={6} value={m.summary} onChange={v => setM({ ...m, summary: v })} placeholder="What you did this month. Use bullet points and bold for the key parts." /></div>
             <div className="space-y-1 sm:col-span-2"><p className={label}>Focus tags <span className="font-normal normal-case">· comma separated</span></p>
               <input className={inputCls} value={(m.focus || []).join(', ')} onChange={e => setM({ ...m, focus: e.target.value.split(',').map(s => s.trim()) })} placeholder="Coursework, Remote sensing, Paper writing" /></div>
           </div>

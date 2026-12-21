@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, GraduationCap, FlaskConical, Lock, Unlock, Plus, ChevronDown, Pencil, Trash2, Loader2, Star, X, CalendarRange } from 'lucide-react';
+import { ArrowLeft, GraduationCap, FlaskConical, Lock, Unlock, Plus, ChevronDown, Pencil, Trash2, Loader2, Star, X, CalendarRange, NotebookText, PenSquare, Hourglass } from 'lucide-react';
 import { useSite } from '@/lib/content';
 import { deleteCard } from '@/lib/jrfApi';
-import { ACTIVITY_KINDS, monthKey, yearKey, type ActivityKind, type JourneyConfig, type JourneyMonth, type YearSummary } from '@/lib/journey';
+import { ACTIVITY_KINDS, currentMonthId, monthKey, monthLabel, monthsSince, yearKey, yearOf, type ActivityKind, type JourneyConfig, type JourneyMonth, type YearSummary } from '@/lib/journey';
+import { RichText, RichTextEditor } from './RichText';
 import { useJourney } from '@/lib/useJourney';
 import BlockView, { kindStyle } from './BlockView';
 import MonthEditor from './MonthEditor';
@@ -43,7 +44,6 @@ const MonthCard = ({ cfg, m, defaultOpen, onEdit, onDeleted }: { cfg: JourneyCon
               {photos > 0 && <span className="chip normal-case tracking-normal">{photos} photos</span>}
             </span>
             <span className="mt-1 block text-base font-semibold leading-snug sm:text-lg">{m.title || m.period}</span>
-            {!open && m.summary && <span className="mt-1 line-clamp-2 block text-sm text-muted-foreground">{m.summary}</span>}
             {(!!m.focus?.filter(Boolean).length || kinds.length > 0) && (
               <span className="mt-2 flex flex-wrap gap-1.5">
                 {kinds.map(k => <span key={k} className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${kindStyle[k]?.cls}`}>{k}</span>)}
@@ -65,7 +65,12 @@ const MonthCard = ({ cfg, m, defaultOpen, onEdit, onDeleted }: { cfg: JourneyCon
         </div>
         {open && (
           <div className="space-y-5 border-t border-border px-4 py-5 sm:px-6 sm:py-6">
-            {m.summary && <div className="space-y-3">{m.summary.split(/\n\s*\n/).map((t, i) => <p key={i} className="whitespace-pre-line text-[15px] leading-relaxed text-foreground/85">{t}</p>)}</div>}
+            {m.summary?.trim() && (
+              <section className="rounded-xl border border-primary/15 bg-primary/[0.04] p-4 sm:p-5">
+                <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-primary"><NotebookText className="h-4 w-4" /> Month summary</p>
+                <RichText text={m.summary} className="text-[15px] text-foreground/85" />
+              </section>
+            )}
             {m.blocks.map(b => <BlockView key={b.id} b={b} />)}
             {m.updatedAt && <p className="pt-2 text-right text-xs text-muted-foreground">Updated {new Date(m.updatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>}
           </div>
@@ -90,14 +95,14 @@ const YearEditor = ({ cfg, year, existing, onClose }: { cfg: JourneyConfig; year
   };
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-xl rounded-2xl bg-background p-5 shadow-2xl sm:p-6">
+      <div className="max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-background p-5 shadow-2xl sm:p-6">
         <div className="mb-4 flex items-center justify-between">
           <div><p className="eyebrow">{cfg.title}</p><h2 className="text-lg font-semibold">{year} summary</h2></div>
           <button onClick={onClose} className="rounded-lg p-2 hover:bg-muted"><X className="h-5 w-5" /></button>
         </div>
         <div className="space-y-3">
           <input className={inputCls} placeholder={`Title, e.g. "${year} in review"`} value={d.title || ''} onChange={e => setD({ ...d, title: e.target.value })} />
-          <AutoTextarea className={inputCls} minRows={4} placeholder="What this year was about" value={d.summary || ''} onChange={e => setD({ ...d, summary: e.target.value })} />
+          <RichTextEditor minRows={4} placeholder="What this year was about" value={d.summary || ''} onChange={v => setD({ ...d, summary: v })} />
           <AutoTextarea className={inputCls} minRows={3} placeholder="Key achievements of the year, one per line" value={(d.highlights || []).join('\n')} onChange={e => setD({ ...d, highlights: e.target.value.split('\n') })} />
           <p className="text-xs text-muted-foreground">Leave everything empty and save to remove the summary.</p>
         </div>
@@ -113,7 +118,7 @@ const YearEditor = ({ cfg, year, existing, onClose }: { cfg: JourneyConfig; year
 const JourneyPage = ({ cfg }: { cfg: JourneyConfig }) => {
   const { isAdmin, logout, setLoginOpen } = useSite();
   const { months, years, ready, reloadLegacy } = useJourney(cfg);
-  const [editing, setEditing] = useState<JourneyMonth | 'new' | null>(null);
+  const [editing, setEditing] = useState<JourneyMonth | 'new' | { initialId: string } | null>(null);
   const [yearEdit, setYearEdit] = useState<string | null>(null);
   const [filter, setFilter] = useState<ActivityKind | 'All'>('All');
   const [openYears, setOpenYears] = useState<Record<string, boolean>>({});
@@ -131,6 +136,19 @@ const JourneyPage = ({ cfg }: { cfg: JourneyConfig }) => {
     ? [{ v: months.length, l: 'Months logged' }, { v: stat(['Publication']), l: 'Publications' }, { v: stat(['Conference', 'Seminar / Talk']), l: 'Conferences & talks' }, { v: stat(['Training', 'Workshop', 'Coursework']), l: 'Courses & trainings' }]
     : [{ v: months.length, l: 'Months logged' }, { v: months.reduce((a, m) => a + m.blocks.reduce((x, b) => x + (b.type === 'tasks' ? b.items.filter(t => t.text).length : 0), 0), 0), l: 'Tasks' },
        { v: months.reduce((a, m) => a + m.blocks.reduce((x, b) => x + (b.type === 'highlights' ? b.items.filter(Boolean).length : 0), 0), 0), l: 'Highlights' }, { v: months.reduce((a, m) => a + photosIn(m), 0), l: 'Photos' }];
+
+  // Every month from the journey's start to today appears automatically. Visitors see this month as "in progress";
+  // in admin mode every month without an entry gets a "Write" card.
+  const nowId = currentMonthId();
+  const shownYears = useMemo(() => {
+    const written = new Set(months.map(m => m.id.slice(0, 7)));
+    const missing = monthsSince(cfg.start, nowId).filter(id => !written.has(id) && (isAdmin || id === nowId));
+    const yrs = Array.from(new Set([...years.map(y => y.year), ...missing.map(yearOf)])).sort((a, b) => b.localeCompare(a));
+    return yrs.map(year => {
+      const y = years.find(x => x.year === year);
+      return { year, months: y?.months || [], summary: y?.summary, missing: missing.filter(id => yearOf(id) === year) };
+    });
+  }, [months, years, cfg.start, nowId, isAdmin]);
 
   const match = (m: JourneyMonth) => filter === 'All' || m.blocks.some(b => b.type === 'activity' && b.kind === filter);
   const isOpen = (y: string, i: number) => openYears[y] ?? i === 0;
@@ -170,11 +188,11 @@ const JourneyPage = ({ cfg }: { cfg: JourneyConfig }) => {
           ))}
         </div>
 
-        {years.length > 0 && (
+        {shownYears.length > 0 && (
           <div className="sticky top-16 z-20 -mx-4 mt-6 border-b border-border bg-muted/80 px-4 py-2.5 backdrop-blur sm:mx-0 sm:rounded-xl sm:border sm:px-3">
             <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
               <CalendarRange className="h-4 w-4 shrink-0 text-muted-foreground" />
-              {years.map((y, i) => (
+              {shownYears.map((y, i) => (
                 <button key={y.year} onClick={() => { setOpenYears(o => ({ ...o, [y.year]: true })); setTimeout(() => document.getElementById(`year-${y.year}`)?.scrollIntoView({ behavior: 'smooth' }), 30); }}
                   className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${isOpen(y.year, i) ? 'bg-foreground text-background' : 'bg-card text-muted-foreground hover:text-foreground'}`}>
                   {y.year} <span className="font-normal opacity-70">· {y.months.length}</span>
@@ -194,14 +212,16 @@ const JourneyPage = ({ cfg }: { cfg: JourneyConfig }) => {
         <div className="mt-8 space-y-12">
           {!ready ? (
             <div className="flex justify-center py-16"><div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" /></div>
-          ) : years.length === 0 ? (
+          ) : shownYears.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
               <Icon className="mx-auto mb-3 h-10 w-10 text-muted-foreground/50" />
               <p className="font-medium">{cfg.emptyText}</p>
               {isAdmin && <button onClick={() => setEditing('new')} className="btn-primary mt-5"><Plus className="h-4 w-4" /> Add first month</button>}
             </div>
-          ) : years.map((y, yi) => {
+          ) : shownYears.map((y, yi) => {
             const list = y.months.filter(match);
+            const entries = [...list.map(m => ({ id: m.id, m })), ...(filter === 'All' ? y.missing.map(id => ({ id, m: null as JourneyMonth | null })) : [])]
+              .sort((a, b) => b.id.localeCompare(a.id));
             const open = isOpen(y.year, yi);
             const photos = y.months.reduce((a, m) => a + photosIn(m), 0);
             return (
@@ -209,7 +229,7 @@ const JourneyPage = ({ cfg }: { cfg: JourneyConfig }) => {
                 <div className="mb-5 flex items-end justify-between gap-3 border-b border-border pb-3">
                   <button onClick={() => setOpenYears(o => ({ ...o, [y.year]: !open }))} className="flex items-end gap-3 text-left">
                     <h2 className="font-serif text-4xl font-semibold leading-none tracking-tight sm:text-5xl">{y.year}</h2>
-                    <span className="pb-1 text-sm text-muted-foreground">{y.months.length} month{y.months.length === 1 ? '' : 's'}{photos ? ` · ${photos} photos` : ''}</span>
+                    <span className="pb-1 text-sm text-muted-foreground">{y.months.length ? `${y.months.length} month${y.months.length === 1 ? '' : 's'}` : 'just started'}{photos ? ` · ${photos} photos` : ''}</span>
                     <ChevronDown className={`mb-1 h-5 w-5 text-muted-foreground transition-transform ${open ? 'rotate-180' : ''}`} />
                   </button>
                   {isAdmin && (
@@ -223,7 +243,7 @@ const JourneyPage = ({ cfg }: { cfg: JourneyConfig }) => {
                   <div className="card-surface mb-6 border-[hsl(var(--research)/0.3)] bg-research-soft/40 p-5 sm:p-6">
                     <p className="eyebrow mb-1 text-research">Year in review</p>
                     {y.summary.title && <h3 className="font-serif text-xl font-semibold">{y.summary.title}</h3>}
-                    {y.summary.summary && <p className="mt-2 whitespace-pre-line leading-relaxed text-foreground/85">{y.summary.summary}</p>}
+                    {y.summary.summary && <RichText text={y.summary.summary} className="mt-2 text-foreground/85" />}
                     {!!y.summary.highlights?.filter(Boolean).length && (
                       <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                         {y.summary.highlights.filter(Boolean).map((h, i) => <li key={i} className="flex gap-2 text-sm font-medium"><Star className="mt-0.5 h-4 w-4 shrink-0 fill-amber-400 text-amber-400" />{h}</li>)}
@@ -233,16 +253,33 @@ const JourneyPage = ({ cfg }: { cfg: JourneyConfig }) => {
                 )}
 
                 {open ? (
-                  list.length ? (
+                  entries.length ? (
                     <ol className="relative space-y-4 before:absolute before:bottom-4 before:left-4 before:top-4 before:w-px before:bg-border sm:before:left-6">
-                      {list.map(m => (
-                        <MonthCard key={m.id} cfg={cfg} m={m} defaultOpen={m.id === latestId} onEdit={() => setEditing(m)} onDeleted={reloadLegacy} />
+                      {entries.map(({ id, m }) => m ? (
+                        <MonthCard key={id} cfg={cfg} m={m} defaultOpen={m.id === latestId} onEdit={() => setEditing(m)} onDeleted={reloadLegacy} />
+                      ) : (
+                        <li key={id} className="relative pl-10 sm:pl-14">
+                          <span className="absolute left-0 top-4 flex h-8 w-8 flex-col items-center justify-center rounded-full border-2 border-dashed border-primary/50 bg-background text-[9px] font-bold uppercase leading-none text-primary sm:left-1 sm:h-10 sm:w-10 sm:text-[10px]">
+                            {monthLabel(id).slice(0, 3)}<span className="text-[8px] opacity-80 sm:text-[9px]">’{id.slice(2, 4)}</span>
+                          </span>
+                          <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-border bg-card/60 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                            <div>
+                              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{monthLabel(id)}</p>
+                              <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+                                <Hourglass className="h-4 w-4" /> {id === nowId ? 'In progress: updates for this month are coming.' : 'Not written yet.'}
+                              </p>
+                            </div>
+                            {isAdmin && (
+                              <button onClick={() => setEditing({ initialId: id })} className="btn-primary shrink-0"><PenSquare className="h-4 w-4" /> Write {monthLabel(id).split(' ')[0]}</button>
+                            )}
+                          </div>
+                        </li>
                       ))}
                     </ol>
                   ) : <p className="text-sm text-muted-foreground">No months in {y.year} match this filter.</p>
                 ) : (
                   <button onClick={() => setOpenYears(o => ({ ...o, [y.year]: true }))} className="btn-outline w-full">
-                    Show {y.months.length} month{y.months.length === 1 ? '' : 's'} of {y.year} <ChevronDown className="h-4 w-4" />
+                    Show {y.year} ({y.months.length} month{y.months.length === 1 ? '' : 's'}) <ChevronDown className="h-4 w-4" />
                   </button>
                 )}
               </section>
@@ -251,9 +288,11 @@ const JourneyPage = ({ cfg }: { cfg: JourneyConfig }) => {
         </div>
       </div>
       {editing && (
-        <MonthEditor cfg={cfg} existing={editing === 'new' ? undefined : editing} takenIds={months.map(m => m.id)} onClose={() => setEditing(null)} />
+        <MonthEditor cfg={cfg} existing={editing === 'new' || 'initialId' in editing ? undefined : editing}
+          initialId={editing !== 'new' && 'initialId' in editing ? editing.initialId : undefined}
+          takenIds={months.map(m => m.id)} onClose={() => setEditing(null)} />
       )}
-      {yearEdit && <YearEditor cfg={cfg} year={yearEdit} existing={years.find(y => y.year === yearEdit)?.summary} onClose={() => setYearEdit(null)} />}
+      {yearEdit && <YearEditor cfg={cfg} year={yearEdit} existing={shownYears.find(y => y.year === yearEdit)?.summary} onClose={() => setYearEdit(null)} />}
     </div>
   );
 };

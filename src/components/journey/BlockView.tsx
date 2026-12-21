@@ -2,6 +2,7 @@ import { ArrowUpRight, BookOpen, Briefcase, CheckCircle2, Circle, Code2, Databas
   Lightbulb, Link2, MapPin, Mic, Presentation, Star, Trophy, Users, Calendar, Wrench, Sprout, School, Handshake, BarChart3, Laptop, NotebookPen } from 'lucide-react';
 import Gallery from '@/components/site/Gallery';
 import { media } from '@/lib/media';
+import { RichText } from './RichText';
 import type { Block, ActivityKind } from '@/lib/journey';
 
 export const kindStyle: Record<ActivityKind, { icon: typeof FileText; cls: string }> = {
@@ -36,12 +37,12 @@ const BlockView = ({ b }: { b: Block }) => {
     case 'heading':
       return b.text ? <h3 className="pt-2 font-serif text-xl font-semibold">{b.text}</h3> : null;
     case 'text':
-      return b.text ? <Paras text={b.text} className="text-[15px] text-foreground/85" /> : null;
+      return b.text ? <RichText text={b.text} className="text-[15px] text-foreground/85" /> : null;
     case 'note':
       return b.text ? (
         <div className="flex gap-3 rounded-xl border-l-4 border-[hsl(var(--research))] bg-research-soft p-4">
           <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-research" />
-          <Paras text={b.text} className="text-sm text-foreground/85" />
+          <RichText text={b.text} className="text-sm text-foreground/85" />
         </div>
       ) : null;
     case 'tasks':
@@ -88,7 +89,7 @@ const BlockView = ({ b }: { b: Block }) => {
                 {b.date && <span className="inline-flex items-center gap-1"><Calendar className="h-3.5 w-3.5" />{b.date}</span>}
                 {b.place && <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" />{b.place}</span>}
               </div>
-              {b.description && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{b.description}</p>}
+              {b.description && <RichText text={b.description} className="mt-2 text-sm text-muted-foreground" />}
               {b.link && <a href={b.link} target="_blank" rel="noopener noreferrer" className="link-arrow mt-2">Open <ArrowUpRight className="h-3.5 w-3.5" /></a>}
             </div>
           </div>
