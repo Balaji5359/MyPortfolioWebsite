@@ -1,8 +1,8 @@
 import { ArrowUpRight, BookOpen, Briefcase, CheckCircle2, Circle, Code2, Database, FileSpreadsheet, FileText, FlaskConical, GraduationCap, Library,
-  Lightbulb, Link2, MapPin, Mic, Presentation, Star, Trophy, Users, Calendar, Wrench, Sprout, School } from 'lucide-react';
+  Lightbulb, Link2, MapPin, Mic, Presentation, Star, Trophy, Users, Calendar, Wrench, Sprout, School, Handshake, BarChart3, Laptop, NotebookPen } from 'lucide-react';
 import Gallery from '@/components/site/Gallery';
 import { media } from '@/lib/media';
-import type { Block, ActivityKind } from '@/lib/phd';
+import type { Block, ActivityKind } from '@/lib/journey';
 
 export const kindStyle: Record<ActivityKind, { icon: typeof FileText; cls: string }> = {
   Coursework: { icon: School, cls: 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300' },
@@ -14,6 +14,10 @@ export const kindStyle: Record<ActivityKind, { icon: typeof FileText; cls: strin
   'Seminar / Talk': { icon: Presentation, cls: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300' },
   Teaching: { icon: Users, cls: 'bg-pink-100 text-pink-800 dark:bg-pink-900/40 dark:text-pink-300' },
   'Supervisor meeting': { icon: Briefcase, cls: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300' },
+  'Project meeting': { icon: Handshake, cls: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/40 dark:text-cyan-300' },
+  'Data analysis': { icon: BarChart3, cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' },
+  Development: { icon: Laptop, cls: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300' },
+  Documentation: { icon: NotebookPen, cls: 'bg-stone-100 text-stone-800 dark:bg-stone-800 dark:text-stone-300' },
   Reading: { icon: Library, cls: 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300' },
   Fieldwork: { icon: Sprout, cls: 'bg-lime-100 text-lime-800 dark:bg-lime-900/40 dark:text-lime-300' },
   Milestone: { icon: Trophy, cls: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300' },

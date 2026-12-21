@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Plus, Trash2, Upload, ArrowUp, ArrowDown, Loader2 } from 'lucide-react';
-import AutoTextarea from '@/components/jrf/AutoTextarea';
+import AutoTextarea from '@/components/admin/AutoTextarea';
 import type { Field } from '@/lib/schema';
 import type { Media } from '@/data/types';
 import { media } from '@/lib/media';

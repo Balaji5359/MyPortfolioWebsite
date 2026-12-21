@@ -5,7 +5,8 @@ import Section from '@/components/site/Section';
 import { LinkPill, Meta, visible } from '@/components/site/ItemCard';
 import Gallery from '@/components/site/Gallery';
 import { useSection } from '@/lib/content';
-import { getAllCards } from '@/lib/jrfApi';
+import { useJourney } from '@/lib/useJourney';
+import { JOURNEYS } from '@/lib/journey';
 
 const strandIcon = (c?: string) => (c?.toLowerCase().includes('remote') ? Satellite : c?.toLowerCase().includes('histor') ? ScrollText : FlaskConical);
 
@@ -76,12 +77,11 @@ export const Research = () => {
   );
 };
 
-interface Card { monthId: string; title: string; period: string; summary: string; highlights?: string[] }
-
 export const JourneyTeaser = () => {
-  const [cards, setCards] = useState<Card[] | null>(null);
-  useEffect(() => { getAllCards().then(r => setCards(r.cards || [])).catch(() => setCards([])); }, []);
-  const latest = cards?.length ? cards[cards.length - 1] : null;
+  const { months, ready } = useJourney(JOURNEYS.jrf);
+  const cards = ready ? months : null;
+  const latest = months[0] || null;
+  const highlights = latest ? latest.blocks.flatMap(b => (b.type === 'highlights' ? b.items.filter(Boolean) : [])) : [];
   return (
     <section className="pb-4">
       <div className="container-page">
@@ -101,8 +101,8 @@ export const JourneyTeaser = () => {
                   <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Latest · {latest.period}</p>
                   <h4 className="mt-1 font-semibold leading-snug">{latest.title}</h4>
                   <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{latest.summary}</p>
-                  {!!latest.highlights?.length && (
-                    <ul className="mt-3 space-y-1.5">{latest.highlights.slice(0, 3).map((h, i) => <li key={i} className="flex gap-2 text-sm"><span className="text-research">★</span><span className="line-clamp-2">{h}</span></li>)}</ul>
+                  {!!highlights.length && (
+                    <ul className="mt-3 space-y-1.5">{highlights.slice(0, 3).map((h, i) => <li key={i} className="flex gap-2 text-sm"><span className="text-research">★</span><span className="line-clamp-2">{h}</span></li>)}</ul>
                   )}
                 </>
               ) : <p className="text-sm text-muted-foreground">Monthly updates will appear here.</p>}

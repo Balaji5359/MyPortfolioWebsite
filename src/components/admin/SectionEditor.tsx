@@ -3,7 +3,7 @@ import { X, Plus, Trash2, ArrowUp, ArrowDown, ChevronDown, Copy, RotateCcw, Load
 import { useSite } from '@/lib/content';
 import { itemFields, profileFields, sectionLabels, uploadFolder, Field } from '@/lib/schema';
 import { FieldInput, inputCls } from './Fields';
-import AutoTextarea from '@/components/jrf/AutoTextarea';
+import AutoTextarea from '@/components/admin/AutoTextarea';
 import type { Item, ListSection, Profile } from '@/data/types';
 
 const Row = ({ field, children }: { field: Field; children: React.ReactNode }) => (

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { X, Plus, Trash2, ArrowUp, ArrowDown, ChevronDown, Loader2, Heading, AlignLeft, Lightbulb, ListChecks, Star, CalendarCheck,
   Images, ImageIcon, FileText, Link2 } from 'lucide-react';
-import AutoTextarea from '@/components/jrf/AutoTextarea';
+import AutoTextarea from '@/components/admin/AutoTextarea';
 import { FieldInput, inputCls, UploadButton } from '@/components/admin/Fields';
 import { useSite } from '@/lib/content';
-import { ACTIVITY_KINDS, BLOCK_LABELS, DOC_KINDS, emptyBlock, keyFor, monthLabel, type Block, type BlockType, type PhdMonth } from '@/lib/phd';
+import { ACTIVITY_KINDS, BLOCK_LABELS, DOC_KINDS, emptyBlock, monthKey, monthLabel, normaliseId, type Block, type BlockType, type JourneyMonth, type JourneyConfig } from '@/lib/journey';
 import { media } from '@/lib/media';
 
 const ICONS: Record<BlockType, typeof Heading> = {
@@ -12,9 +12,8 @@ const ICONS: Record<BlockType, typeof Heading> = {
   gallery: Images, imagelink: ImageIcon, docs: FileText, links: Link2,
 };
 const label = 'text-xs font-semibold uppercase tracking-wide text-muted-foreground';
-const FOLDER = 'phd-journey';
 
-const BlockEditor = ({ b, set }: { b: Block; set: (b: Block) => void }) => {
+const BlockEditor = ({ b, set, folder: FOLDER }: { b: Block; set: (b: Block) => void; folder: string }) => {
   const up = (patch: Partial<Block>) => set({ ...b, ...patch } as Block);
   switch (b.type) {
     case 'heading':
@@ -116,10 +115,10 @@ const BlockEditor = ({ b, set }: { b: Block; set: (b: Block) => void }) => {
   }
 };
 
-const MonthEditor = ({ existing, takenIds, onClose }: { existing?: PhdMonth; takenIds: string[]; onClose: () => void }) => {
+const MonthEditor = ({ cfg, existing, takenIds, onClose }: { cfg: JourneyConfig; existing?: JourneyMonth; takenIds: string[]; onClose: () => void }) => {
   const { saveRaw } = useSite();
   const now = new Date();
-  const [m, setM] = useState<PhdMonth>(existing ? structuredClone(existing) : {
+  const [m, setM] = useState<JourneyMonth>(existing ? structuredClone(existing) : {
     id: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`, period: '', title: '', summary: '', focus: [], blocks: [emptyBlock('text')],
   });
   const [open, setOpen] = useState<string | null>(m.blocks[0]?.id ?? null);
@@ -133,11 +132,13 @@ const MonthEditor = ({ existing, takenIds, onClose }: { existing?: PhdMonth; tak
   const addBlock = (t: BlockType) => { const b = emptyBlock(t); setM({ ...m, blocks: [...m.blocks, b] }); setOpen(b.id); setAdding(false); };
 
   const save = async () => {
-    if (!/^\d{4}-\d{2}(-[a-z0-9]+)?$/i.test(m.id)) { setErr('Month ID must look like 2027-01'); return; }
-    if (!existing && takenIds.includes(m.id)) { setErr('That month already exists. Edit it instead.'); return; }
+    const id = normaliseId(m.id);
+    if (!/^\d{4}-\d{2}(-[a-z0-9]+)?$/.test(id)) { setErr('Month ID must look like 2027-01 (add -b for a second entry in the same month)'); return; }
+    if (!existing && takenIds.includes(id)) { setErr('That month already exists. Edit it instead.'); return; }
     setBusy(true); setErr('');
     try {
-      await saveRaw(keyFor(m.id), { ...m, period: m.period || monthLabel(m.id), focus: (m.focus || []).filter(Boolean), updatedAt: new Date().toISOString() });
+      const { legacy: _l, legacyId: _li, ...rest } = m as JourneyMonth & { legacy?: boolean; legacyId?: string };
+      await saveRaw(monthKey(cfg, id), { ...rest, id, period: m.period || monthLabel(id), focus: (m.focus || []).filter(Boolean), updatedAt: new Date().toISOString() });
       onClose();
     } catch (e) { setErr((e as Error).message || 'Could not save'); } finally { setBusy(false); }
   };
@@ -146,7 +147,7 @@ const MonthEditor = ({ existing, takenIds, onClose }: { existing?: PhdMonth; tak
     <div className="fixed inset-0 z-[60] flex items-stretch justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-4">
       <div className="flex h-full w-full max-w-3xl flex-col bg-background shadow-2xl sm:h-[94vh] sm:rounded-2xl">
         <div className="flex items-center justify-between border-b border-border px-4 py-3 sm:px-6">
-          <div><p className="eyebrow">PhD Journey</p><h2 className="text-lg font-semibold">{existing ? 'Edit month' : 'New month'}</h2></div>
+          <div><p className="eyebrow">{cfg.title}</p><h2 className="text-lg font-semibold">{existing ? 'Edit month' : 'New month'}</h2></div>
           <button onClick={onClose} className="rounded-lg p-2 hover:bg-muted" aria-label="Close"><X className="h-5 w-5" /></button>
         </div>
 
@@ -183,7 +184,7 @@ const MonthEditor = ({ existing, takenIds, onClose }: { existing?: PhdMonth; tak
                       <button className="p-1 hover:text-primary" onClick={() => moveBlock(i, 1)} title="Move down"><ArrowDown className="h-4 w-4" /></button>
                       <button className="p-1 text-red-600" onClick={() => { if (confirm('Delete this block?')) setM({ ...m, blocks: m.blocks.filter(x => x.id !== b.id) }); }} title="Delete"><Trash2 className="h-4 w-4" /></button>
                     </div>
-                    {open === b.id && <div className="border-t border-border p-3"><BlockEditor b={b} set={nb => setBlock(i, nb)} /></div>}
+                    {open === b.id && <div className="border-t border-border p-3"><BlockEditor b={b} set={nb => setBlock(i, nb)} folder={cfg.folder} /></div>}
                   </div>
                 );
               })}

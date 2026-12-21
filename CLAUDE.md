@@ -4,7 +4,7 @@
 - Content lives in `src/data/defaults.ts` (typed by `src/data/types.ts`). Every list section uses the generic `Item` shape so the admin editor (`src/components/admin/`) can edit it; field lists are in `src/lib/schema.ts`. When adding a new section, add its key to `types.ts`, `schema.ts` and `defaults.ts`.
 - Never import images into the bundle. Media lives in S3 under `portfolio/`; reference it by key and render with `media()` from `src/lib/media.ts`.
 - Styling: Tailwind with the tokens in `src/index.css` (`card-surface`, `chip`, `chip-research`, `btn-primary`, `btn-outline`, `eyebrow`, `container-page`). Headings use `font-serif`. Design mobile-first and check 375 / 768 / 1280 px.
-- PhD Journey (`/phd-journey`) months are stored as their own content sections `phd-YYYY-MM` (one item each, block-based: see `src/lib/phd.ts`). The JRF Journey keeps its own table and API actions.
+- JRF Journey (`/jrf-experience`) and PhD Journey (`/phd-journey`) share one block-based tool (`src/components/journey/`, `src/lib/journey.ts`, `src/lib/useJourney.ts`), grouped by year then month. Months are content sections `jrf-YYYY-MM` / `phd-YYYY-MM`; year summaries are `jrf-year-YYYY` / `phd-year-YYYY`. Older JRF months still come from the JRF_Experience table (converted with `fromLegacy`); a saved section with the same month id overrides them.
 - Research items with a `parent` are workstreams shown inside that project.
 - The footer is hidden on the log pages and the blog.
 - Backend is a single Lambda (`backend/Portfolio_Message_Fn.py`), routed by `action`. Deploy with `backend/aws/setup.sh`.
