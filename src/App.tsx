@@ -8,6 +8,7 @@ import Index from './pages/Index';
 
 const JRFExperience = lazy(() => import('./pages/JRFExperience'));
 const PhDJourney = lazy(() => import('./pages/PhDJourney'));
+const Drop = lazy(() => import('./pages/Drop'));
 const Resume = lazy(() => import('./pages/Resume'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
@@ -66,7 +67,7 @@ const Layout = () => {
           <Outlet />
         </Suspense>
       </main>
-      {!/^\/(jrf-experience|phd-journey|blog)/.test(pathname) && <Footer />}
+      {!/^\/(jrf-experience|phd-journey|blog|drop)/.test(pathname) && <Footer />}
       <AdminLayer />
     </div>
   );
@@ -81,6 +82,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/jrf-experience" element={<JRFExperience />} />
           <Route path="/phd-journey" element={<PhDJourney />} />
+          <Route path="/drop" element={<Drop />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />

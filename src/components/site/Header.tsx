@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Moon, Sun, FileText, Linkedin, Github } from 'lucide-react';
+import { Menu, X, Moon, Sun, FileText, Linkedin, Github, Inbox, Home as HomeIcon } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useSite } from '@/lib/content';
 import { media } from '@/lib/media';
 
@@ -31,7 +32,9 @@ const NavLink = ({ item, active, onClick, className }: { item: typeof NAV[number
     : <Link to={item.href} onClick={onClick} aria-current={active ? 'page' : undefined} className={className}>{item.label}</Link>;
 
 const Header = () => {
-  const { content } = useSite();
+  const { content, isAdmin } = useSite();
+  const navigate = useNavigate();
+  const [logoMenu, setLogoMenu] = useState(false);
   const { pathname } = useLocation();
   const { dark, toggle } = useTheme();
   const [open, setOpen] = useState(false);
@@ -68,10 +71,26 @@ const Header = () => {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 h-16 transition-all ${scrolled || open ? 'border-b border-border bg-background/90 backdrop-blur-md' : 'bg-transparent'}`}>
       <div className="container-page flex h-full items-center justify-between gap-4">
-        <Link to="/" className="flex min-w-0 items-center gap-2.5" onClick={goHome}>
-          <img src={media('images/site/mywesitelogo.webp')} alt="" className="h-8 w-8 rounded-lg object-contain" />
-          <span className="truncate font-serif text-lg font-semibold">{p.name}</span>
-        </Link>
+        <div className="relative min-w-0">
+          <Link to="/" className="flex min-w-0 items-center gap-2.5"
+            onClick={e => { if (isAdmin) { e.preventDefault(); setLogoMenu(v => !v); } else goHome(); }}>
+            <img src={media('images/site/mywesitelogo.webp')} alt="" className="h-8 w-8 rounded-lg object-contain" />
+            <span className="truncate font-serif text-lg font-semibold">{p.name}</span>
+          </Link>
+          {logoMenu && isAdmin && (
+            <>
+              <div className="fixed inset-0 z-40" onClick={() => setLogoMenu(false)} />
+              <div className="absolute left-0 top-11 z-50 w-56 overflow-hidden rounded-xl border border-border bg-card shadow-xl">
+                <button onClick={() => { setLogoMenu(false); if (pathname === '/') goHome(); else navigate('/'); }}
+                  className="flex w-full items-center gap-2.5 px-4 py-3 text-left text-sm hover:bg-muted"><HomeIcon className="h-4 w-4 text-muted-foreground" /> Home</button>
+                <button onClick={() => { setLogoMenu(false); setOpen(false); navigate('/drop'); }}
+                  className="flex w-full items-center gap-2.5 border-t border-border px-4 py-3 text-left text-sm hover:bg-muted">
+                  <Inbox className="h-4 w-4 text-primary" /><span><span className="block font-medium">Drop</span><span className="block text-xs text-muted-foreground">Send files, links & notes</span></span>
+                </button>
+              </div>
+            </>
+          )}
+        </div>
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
           {NAV.map(n => (

@@ -8,6 +8,7 @@ REGION="${REGION:-ap-south-1}"
 BUCKET="${BUCKET:-get-and-grow-startup-webapp-bucket}"
 FUNCTION="${FUNCTION:-Portfolio_Message_Fn}"
 TABLE="Portfolio_Content"
+DROP_TABLE="Portfolio_Drop"
 ORIGINS='["https://balaji.skillrouteai.com","http://localhost:8080","http://localhost:5173"]'
 HERE="$(cd "$(dirname "$0")" && pwd)"
 export AWS_DEFAULT_REGION="$REGION"
@@ -39,6 +40,16 @@ else
   aws dynamodb wait table-exists --table-name "$TABLE"; echo "Created."
 fi
 
+say "1b/5 DynamoDB table '$DROP_TABLE' (private Drop)"
+if aws dynamodb describe-table --table-name "$DROP_TABLE" >/dev/null 2>&1; then echo "Already exists."
+else
+  aws dynamodb create-table --table-name "$DROP_TABLE" \
+    --attribute-definitions AttributeName=id,AttributeType=S \
+    --key-schema AttributeName=id,KeyType=HASH \
+    --billing-mode PAY_PER_REQUEST >/dev/null
+  aws dynamodb wait table-exists --table-name "$DROP_TABLE"; echo "Created."
+fi
+
 say "2/5  Permissions for the Lambda role (content table + uploads to $BUCKET/portfolio/)"
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
 aws iam put-role-policy --role-name "$ROLE_NAME" --policy-name PortfolioContentAndMedia --policy-document "{
@@ -46,7 +57,10 @@ aws iam put-role-policy --role-name "$ROLE_NAME" --policy-name PortfolioContentA
   \"Statement\": [
     {\"Effect\": \"Allow\", \"Action\": [\"dynamodb:GetItem\",\"dynamodb:PutItem\",\"dynamodb:DeleteItem\",\"dynamodb:Scan\"],
      \"Resource\": \"arn:aws:dynamodb:$REGION:$ACCOUNT:table/$TABLE\"},
-    {\"Effect\": \"Allow\", \"Action\": [\"s3:PutObject\"], \"Resource\": \"arn:aws:s3:::$BUCKET/portfolio/*\"}
+    {\"Effect\": \"Allow\", \"Action\": [\"dynamodb:GetItem\",\"dynamodb:PutItem\",\"dynamodb:UpdateItem\",\"dynamodb:DeleteItem\",\"dynamodb:Scan\"],
+     \"Resource\": \"arn:aws:dynamodb:$REGION:$ACCOUNT:table/$DROP_TABLE\"},
+    {\"Effect\": \"Allow\", \"Action\": [\"s3:PutObject\"], \"Resource\": \"arn:aws:s3:::$BUCKET/portfolio/*\"},
+    {\"Effect\": \"Allow\", \"Action\": [\"s3:PutObject\",\"s3:GetObject\",\"s3:DeleteObject\"], \"Resource\": \"arn:aws:s3:::$BUCKET/private/drop/*\"}
   ]}"
 echo "Done."
 

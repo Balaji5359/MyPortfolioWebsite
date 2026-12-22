@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Lock, X, Pencil, LogOut, Loader2, ShieldCheck } from 'lucide-react';
+import { Lock, X, Pencil, LogOut, Loader2, ShieldCheck, Inbox } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useSite } from '@/lib/content';
 import type { SectionKey } from '@/data/types';
 import SectionEditor from './SectionEditor';
@@ -44,6 +45,7 @@ export const AdminBar = () => {
     <div className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full border border-border bg-background/95 px-2 py-1.5 text-sm shadow-xl backdrop-blur">
       <span className="flex items-center gap-1.5 whitespace-nowrap px-2 font-medium text-emerald-700 dark:text-emerald-400"><ShieldCheck className="h-4 w-4" /> <span className="hidden sm:inline">Editing mode</span><span className="sm:hidden">Editing</span></span>
       <button onClick={() => openEditor('profile')} className="rounded-full px-3 py-1 hover:bg-muted">Profile</button>
+      <Link to="/drop" className="flex items-center gap-1 rounded-full px-3 py-1 hover:bg-muted"><Inbox className="h-3.5 w-3.5" /> Drop</Link>
       <button onClick={logout} className="flex items-center gap-1 rounded-full px-3 py-1 text-muted-foreground hover:bg-muted"><LogOut className="h-3.5 w-3.5" /> Exit</button>
     </div>
   );

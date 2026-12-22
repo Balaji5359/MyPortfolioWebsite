@@ -29,3 +29,6 @@ Disallow: /node_modules/
 
 # Sitemap
 Sitemap: https://balaji.skillrouteai.com/sitemap.xml
+
+User-agent: *
+Disallow: /drop
