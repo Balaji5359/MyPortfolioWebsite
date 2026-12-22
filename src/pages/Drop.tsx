@@ -156,7 +156,7 @@ const DropCard = ({ it, selected, onSelect, onChange, onDelete }: {
         <div className="flex shrink-0 items-center">
           <button onClick={pin} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground" title={it.pinned ? 'Unpin' : 'Pin to top'}>{it.pinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />}</button>
           <button onClick={() => { setD({ title: it.title, text: it.text, url: it.url }); setEditing(!editing); }} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground" title="Edit"><Pencil className="h-4 w-4" /></button>
-          <button onClick={onDelete} className="rounded-md p-1.5 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20" title="Delete"><Trash2 className="h-4 w-4" /></button>
+          <button onClick={onDelete} className="rounded-md p-1.5 text-red-600 hover:bg-red-50" title="Delete"><Trash2 className="h-4 w-4" /></button>
         </div>
       </header>
 

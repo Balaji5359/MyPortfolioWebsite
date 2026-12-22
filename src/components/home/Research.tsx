@@ -147,10 +147,10 @@ export const PhD = () => {
 };
 
 const statusColor: Record<string, string> = {
-  Published: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
-  Accepted: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300',
-  Presented: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300',
-  'Under review': 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
+  Published: 'bg-emerald-100 text-emerald-800',
+  Accepted: 'bg-blue-100 text-blue-800',
+  Presented: 'bg-blue-100 text-blue-800',
+  'Under review': 'bg-amber-100 text-amber-800',
 };
 const pubTabs = [
   { key: 'All', icon: Layers, empty: 'Papers, conferences and trainings from my PhD will appear here.' },

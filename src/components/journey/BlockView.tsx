@@ -6,22 +6,22 @@ import { RichText } from './RichText';
 import type { Block, ActivityKind } from '@/lib/journey';
 
 export const kindStyle: Record<ActivityKind, { icon: typeof FileText; cls: string }> = {
-  Coursework: { icon: School, cls: 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300' },
-  Research: { icon: FlaskConical, cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' },
-  Publication: { icon: BookOpen, cls: 'bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300' },
-  Conference: { icon: Mic, cls: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300' },
-  Training: { icon: GraduationCap, cls: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' },
-  Workshop: { icon: Wrench, cls: 'bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300' },
-  'Seminar / Talk': { icon: Presentation, cls: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300' },
-  Teaching: { icon: Users, cls: 'bg-pink-100 text-pink-800 dark:bg-pink-900/40 dark:text-pink-300' },
-  'Supervisor meeting': { icon: Briefcase, cls: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300' },
-  'Project meeting': { icon: Handshake, cls: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/40 dark:text-cyan-300' },
-  'Data analysis': { icon: BarChart3, cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' },
-  Development: { icon: Laptop, cls: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300' },
-  Documentation: { icon: NotebookPen, cls: 'bg-stone-100 text-stone-800 dark:bg-stone-800 dark:text-stone-300' },
-  Reading: { icon: Library, cls: 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300' },
-  Fieldwork: { icon: Sprout, cls: 'bg-lime-100 text-lime-800 dark:bg-lime-900/40 dark:text-lime-300' },
-  Milestone: { icon: Trophy, cls: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300' },
+  Coursework: { icon: School, cls: 'bg-sky-100 text-sky-800' },
+  Research: { icon: FlaskConical, cls: 'bg-emerald-100 text-emerald-800' },
+  Publication: { icon: BookOpen, cls: 'bg-violet-100 text-violet-800' },
+  Conference: { icon: Mic, cls: 'bg-blue-100 text-blue-800' },
+  Training: { icon: GraduationCap, cls: 'bg-amber-100 text-amber-800' },
+  Workshop: { icon: Wrench, cls: 'bg-orange-100 text-orange-800' },
+  'Seminar / Talk': { icon: Presentation, cls: 'bg-indigo-100 text-indigo-800' },
+  Teaching: { icon: Users, cls: 'bg-pink-100 text-pink-800' },
+  'Supervisor meeting': { icon: Briefcase, cls: 'bg-slate-100 text-slate-800' },
+  'Project meeting': { icon: Handshake, cls: 'bg-cyan-100 text-cyan-800' },
+  'Data analysis': { icon: BarChart3, cls: 'bg-emerald-100 text-emerald-800' },
+  Development: { icon: Laptop, cls: 'bg-blue-100 text-blue-800' },
+  Documentation: { icon: NotebookPen, cls: 'bg-stone-100 text-stone-800' },
+  Reading: { icon: Library, cls: 'bg-teal-100 text-teal-800' },
+  Fieldwork: { icon: Sprout, cls: 'bg-lime-100 text-lime-800' },
+  Milestone: { icon: Trophy, cls: 'bg-yellow-100 text-yellow-800' },
 };
 
 const docIcon = (k?: string) => k === 'Sheet' ? FileSpreadsheet : k === 'Code' ? Code2 : k === 'Data' ? Database : k === 'Slides' ? Presentation : k === 'Link' ? Link2 : FileText;
@@ -70,7 +70,7 @@ const BlockView = ({ b }: { b: Block }) => {
       return (
         <div className="grid gap-2 sm:grid-cols-2">
           {b.items.filter(Boolean).map((h, i) => (
-            <div key={i} className="flex gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-sm font-medium text-amber-900 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-200">
+            <div key={i} className="flex gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-sm font-medium text-amber-900">
               <Star className="mt-0.5 h-4 w-4 shrink-0 fill-amber-400 text-amber-400" />{h}
             </div>
           ))}

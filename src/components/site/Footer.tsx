@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Lock } from 'lucide-react';
 import { useSite } from '@/lib/content';
 
 const Footer = () => {
-  const { content, isAdmin, setLoginOpen } = useSite();
+  const { content } = useSite();
   const p = content.profile;
   return (
     <footer className="border-t border-border bg-muted/40">
@@ -38,11 +37,6 @@ const Footer = () => {
       <div className="border-t border-border">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-muted-foreground sm:flex-row">
           <p>© {new Date().getFullYear()} {p.name}. {p.location}.</p>
-          {!isAdmin && (
-            <button onClick={() => setLoginOpen(true)} className="inline-flex items-center gap-1 opacity-60 hover:opacity-100" aria-label="Admin">
-              <Lock className="h-3 w-3" /> Admin
-            </button>
-          )}
         </div>
       </div>
     </footer>

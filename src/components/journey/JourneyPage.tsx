@@ -55,7 +55,7 @@ const MonthCard = ({ cfg, m, defaultOpen, onEdit, onDeleted }: { cfg: JourneyCon
             {isAdmin && (
               <>
                 <button onClick={onEdit} className="rounded-lg p-2 text-primary hover:bg-primary/10" title="Edit"><Pencil className="h-4 w-4" /></button>
-                <button onClick={del} className="rounded-lg p-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20" title="Delete">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}</button>
+                <button onClick={del} className="rounded-lg p-2 text-red-600 hover:bg-red-50" title="Delete">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}</button>
               </>
             )}
             <button onClick={() => setOpen(!open)} className="rounded-lg p-2 text-muted-foreground hover:bg-muted" aria-label={open ? 'Collapse' : 'Expand'}>

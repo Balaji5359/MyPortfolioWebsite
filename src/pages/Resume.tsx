@@ -23,11 +23,11 @@ const Resume = () => {
   return (
     <div className="bg-muted/30">
       {/* ── Top bar ── */}
-      <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-16 z-10">
+      <div className="bg-white border-b border-gray-200 sticky top-16 z-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-primary transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Portfolio
@@ -44,16 +44,16 @@ const Resume = () => {
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* ── Header ── */}
-        <header className="bg-white dark:bg-gray-900 rounded-2xl shadow-md p-6 sm:p-8 mb-6 border border-gray-100 dark:border-gray-800">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-1">
+        <header className="bg-white rounded-2xl shadow-md p-6 sm:p-8 mb-6 border border-gray-100">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-1">
             R Balaji
           </h1>
           <p className="text-base sm:text-lg font-semibold text-primary mb-1">
             Junior Research Fellow @ BITS Pilani &nbsp;|&nbsp; AI/ML Researcher &nbsp;|&nbsp; AWS Certified Cloud
           </p>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">B.Tech CS | GATE DA 2025 (AIR 7217)</p>
+          <p className="text-xs text-gray-500 mb-4">B.Tech CS | GATE DA 2025 (AIR 7217)</p>
 
-          <div className="flex flex-wrap gap-3 text-sm text-gray-600 dark:text-gray-400 mb-5">
+          <div className="flex flex-wrap gap-3 text-sm text-gray-600 mb-5">
             <a href="mailto:rrbalaji2020@gmail.com" className="flex items-center gap-1.5 hover:text-primary transition-colors">
               <Mail className="h-4 w-4" /> rrbalaji2020@gmail.com
             </a>
@@ -71,11 +71,11 @@ const Resume = () => {
               <ExternalLink className="h-3 w-3" /> balaji.skillrouteai.com
             </a>
             <a href="https://linkedin.com/in/rrbalaji" target="_blank" rel="noopener noreferrer"
-               className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 transition-colors">
+               className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">
               <Linkedin className="h-3 w-3" /> linkedin.com/in/rrbalaji
             </a>
             <a href="https://github.com/Balaji5359" target="_blank" rel="noopener noreferrer"
-               className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-200 transition-colors">
+               className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 border border-gray-200 hover:bg-gray-200 transition-colors">
               <Github className="h-3 w-3" /> github.com/Balaji5359
             </a>
           </div>
@@ -83,11 +83,11 @@ const Resume = () => {
 
         <div className="space-y-6">
           {/* ── Research Objective ── */}
-          <section aria-labelledby="summary-heading" className="bg-white dark:bg-gray-900 rounded-2xl shadow-md p-6 sm:p-8 border border-gray-100 dark:border-gray-800">
-            <h2 id="summary-heading" className="text-lg font-bold text-gray-900 dark:text-white mb-3 pb-2 border-b border-gray-200 dark:border-gray-700">
+          <section aria-labelledby="summary-heading" className="bg-white rounded-2xl shadow-md p-6 sm:p-8 border border-gray-100">
+            <h2 id="summary-heading" className="text-lg font-bold text-gray-900 mb-3 pb-2 border-b border-gray-200">
               Research Objective
             </h2>
-            <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
               AI/ML researcher currently working as a <strong>Junior Research Fellow at BITS Pilani, Hyderabad Campus</strong>, on the{' '}
               <strong>BREATHE project</strong> (British Academy-funded, in collaboration with the University of Warwick, UK, and the One Health Trust).
               Strong foundation in Machine Learning, Generative AI, and applied research, with a valid{' '}
@@ -98,14 +98,14 @@ const Resume = () => {
           </section>
 
           {/* ── Education ── */}
-          <section aria-labelledby="education-heading" className="bg-white dark:bg-gray-900 rounded-2xl shadow-md p-6 sm:p-8 border border-gray-100 dark:border-gray-800">
-            <h2 id="education-heading" className="text-lg font-bold text-gray-900 dark:text-white mb-4 pb-2 border-b border-gray-200 dark:border-gray-700">
+          <section aria-labelledby="education-heading" className="bg-white rounded-2xl shadow-md p-6 sm:p-8 border border-gray-100">
+            <h2 id="education-heading" className="text-lg font-bold text-gray-900 mb-4 pb-2 border-b border-gray-200">
               Education
             </h2>
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
               <div>
-                <h3 className="text-base font-semibold text-gray-900 dark:text-white">B.Tech — Computer Science and Technology</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Madanapalle Institute of Technology &amp; Science (MITS)</p>
+                <h3 className="text-base font-semibold text-gray-900">B.Tech — Computer Science and Technology</h3>
+                <p className="text-sm text-gray-600">Madanapalle Institute of Technology &amp; Science (MITS)</p>
                 <p className="text-xs text-gray-500 mt-0.5">Relevant Coursework: Machine Learning, Deep Learning, AI Tools, Cloud Computing (AWS), Data Structures &amp; Algorithms</p>
               </div>
               <div className="text-right shrink-0">
@@ -116,8 +116,8 @@ const Resume = () => {
           </section>
 
           {/* ── Experience ── */}
-          <section aria-labelledby="experience-heading" className="bg-white dark:bg-gray-900 rounded-2xl shadow-md p-6 sm:p-8 border border-gray-100 dark:border-gray-800">
-            <h2 id="experience-heading" className="text-lg font-bold text-gray-900 dark:text-white mb-4 pb-2 border-b border-gray-200 dark:border-gray-700">
+          <section aria-labelledby="experience-heading" className="bg-white rounded-2xl shadow-md p-6 sm:p-8 border border-gray-100">
+            <h2 id="experience-heading" className="text-lg font-bold text-gray-900 mb-4 pb-2 border-b border-gray-200">
               Experience
             </h2>
             <div className="space-y-5">
@@ -163,10 +163,10 @@ const Resume = () => {
                 <div key={i} className={`border-l-4 ${exp.borderColor} pl-4`}>
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 mb-2">
                     <div>
-                      <h3 className="text-sm font-bold text-gray-900 dark:text-white">{exp.role}</h3>
+                      <h3 className="text-sm font-bold text-gray-900">{exp.role}</h3>
                       <p className="text-xs font-semibold text-primary">{exp.company}</p>
                       {exp.badge && (
-                        <span className="inline-block mt-1 text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700">
+                        <span className="inline-block mt-1 text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">
                           {exp.badge}
                         </span>
                       )}
@@ -175,14 +175,14 @@ const Resume = () => {
                   </div>
                   <ul className="space-y-0.5 mb-2">
                     {exp.points.map((pt, j) => (
-                      <li key={j} className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 flex items-start gap-1.5">
+                      <li key={j} className="text-xs sm:text-sm text-gray-700 flex items-start gap-1.5">
                         <span className="text-primary mt-0.5">•</span>{pt}
                       </li>
                     ))}
                   </ul>
                   <div className="flex flex-wrap gap-1.5">
                     {exp.tech.map((t) => (
-                      <span key={t} className="px-2 py-0.5 text-xs rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700">{t}</span>
+                      <span key={t} className="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-600 border border-gray-200">{t}</span>
                     ))}
                   </div>
                 </div>
@@ -191,8 +191,8 @@ const Resume = () => {
           </section>
 
           {/* ── Certifications ── */}
-          <section aria-labelledby="certifications-heading" className="bg-white dark:bg-gray-900 rounded-2xl shadow-md p-6 sm:p-8 border border-gray-100 dark:border-gray-800">
-            <h2 id="certifications-heading" className="text-lg font-bold text-gray-900 dark:text-white mb-4 pb-2 border-b border-gray-200 dark:border-gray-700">
+          <section aria-labelledby="certifications-heading" className="bg-white rounded-2xl shadow-md p-6 sm:p-8 border border-gray-100">
+            <h2 id="certifications-heading" className="text-lg font-bold text-gray-900 mb-4 pb-2 border-b border-gray-200">
               Certifications
             </h2>
             <div className="grid sm:grid-cols-2 gap-3">
@@ -201,9 +201,9 @@ const Resume = () => {
                 { name: 'AWS Certified AI Practitioner', score: '766/1000', date: 'Dec 2025', verify: 'https://cp.certmetrics.com/amazon/en/public/verify/credential/0abd09a0a37a4858a309e168011e4a24' },
               ].map((cert) => (
                 <a key={cert.name} href={cert.verify} target="_blank" rel="noopener noreferrer"
-                   className="flex items-start gap-3 p-3 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary/50 hover:bg-primary/5 transition-all group">
+                   className="flex items-start gap-3 p-3 rounded-xl border border-gray-200 hover:border-primary/50 hover:bg-primary/5 transition-all group">
                   <div className="flex-1">
-                    <p className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary transition-colors">{cert.name}</p>
+                    <p className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{cert.name}</p>
                     <p className="text-xs text-gray-500">Amazon Web Services · {cert.date} · Score: {cert.score}</p>
                   </div>
                   <ExternalLink className="h-4 w-4 text-gray-400 group-hover:text-primary transition-colors shrink-0 mt-0.5" />
@@ -213,8 +213,8 @@ const Resume = () => {
           </section>
 
           {/* ── Skills ── */}
-          <section aria-labelledby="skills-heading" className="bg-white dark:bg-gray-900 rounded-2xl shadow-md p-6 sm:p-8 border border-gray-100 dark:border-gray-800">
-            <h2 id="skills-heading" className="text-lg font-bold text-gray-900 dark:text-white mb-4 pb-2 border-b border-gray-200 dark:border-gray-700">
+          <section aria-labelledby="skills-heading" className="bg-white rounded-2xl shadow-md p-6 sm:p-8 border border-gray-100">
+            <h2 id="skills-heading" className="text-lg font-bold text-gray-900 mb-4 pb-2 border-b border-gray-200">
               Skills
             </h2>
             <div className="grid sm:grid-cols-2 gap-4 text-sm">
@@ -225,16 +225,16 @@ const Resume = () => {
                 { label: 'Languages & Tools', items: 'Python, JavaScript, SQL, React.js, System Architecture' },
               ].map((s) => (
                 <div key={s.label}>
-                  <span className="font-semibold text-gray-800 dark:text-gray-200">{s.label}: </span>
-                  <span className="text-gray-600 dark:text-gray-400">{s.items}</span>
+                  <span className="font-semibold text-gray-800">{s.label}: </span>
+                  <span className="text-gray-600">{s.items}</span>
                 </div>
               ))}
             </div>
           </section>
 
           {/* ── Featured Projects ── */}
-          <section aria-labelledby="projects-heading" className="bg-white dark:bg-gray-900 rounded-2xl shadow-md p-6 sm:p-8 border border-gray-100 dark:border-gray-800">
-            <h2 id="projects-heading" className="text-lg font-bold text-gray-900 dark:text-white mb-4 pb-2 border-b border-gray-200 dark:border-gray-700">
+          <section aria-labelledby="projects-heading" className="bg-white rounded-2xl shadow-md p-6 sm:p-8 border border-gray-100">
+            <h2 id="projects-heading" className="text-lg font-bold text-gray-900 mb-4 pb-2 border-b border-gray-200">
               Featured Projects
             </h2>
             <div className="space-y-4">
@@ -258,16 +258,16 @@ const Resume = () => {
                   link: 'https://hackfusion.skillrouteai.com',
                 },
               ].map((p) => (
-                <div key={p.name} className="flex flex-col sm:flex-row sm:items-start gap-3 p-3 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary/40 transition-colors">
+                <div key={p.name} className="flex flex-col sm:flex-row sm:items-start gap-3 p-3 rounded-xl border border-gray-200 hover:border-primary/40 transition-colors">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <h3 className="text-sm font-bold text-gray-900 dark:text-white">{p.name}</h3>
+                      <h3 className="text-sm font-bold text-gray-900">{p.name}</h3>
                       <a href={p.link} target="_blank" rel="noopener noreferrer"
                          className="text-primary hover:text-primary/80 transition-colors">
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     </div>
-                    <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">{p.desc}</p>
+                    <p className="text-xs text-gray-600 mb-2">{p.desc}</p>
                     <div className="flex flex-wrap gap-1.5">
                       {p.tech.map((t) => (
                         <span key={t} className="px-2 py-0.5 text-xs rounded-full bg-primary/10 text-primary border border-primary/20">{t}</span>

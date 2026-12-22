@@ -100,9 +100,9 @@ const BlogPost = () => {
   return (
     <div className="bg-muted/30">
       {/* Top bar */}
-      <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-16 z-10">
+      <div className="bg-white border-b border-gray-200 sticky top-16 z-10">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-3">
-          <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">
+          <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-primary transition-colors">
             <ArrowLeft className="h-4 w-4" /> Back to Blog
           </Link>
         </div>
@@ -118,11 +118,11 @@ const BlogPost = () => {
               </span>
             ))}
           </div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4 leading-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
             {post.title}
           </h1>
-          <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-6">
-            <span>By <strong className="text-gray-700 dark:text-gray-300">R Balaji</strong></span>
+          <div className="flex items-center gap-4 text-sm text-gray-500 mb-6">
+            <span>By <strong className="text-gray-700">R Balaji</strong></span>
             <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{post.readTime}</span>
             <span>{new Date(post.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
           </div>
@@ -130,19 +130,19 @@ const BlogPost = () => {
         </header>
 
         {/* Article body */}
-        <article className="prose prose-gray dark:prose-invert max-w-none">
+        <article className="prose prose-gray max-w-none">
           {/* Intro */}
-          <p className="text-base sm:text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-8 font-medium">
+          <p className="text-base sm:text-lg text-gray-700 leading-relaxed mb-8 font-medium">
             {content.intro}
           </p>
 
           {/* Sections */}
           {content.sections.map((section, i) => (
             <section key={i} className="mb-8">
-              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3">
                 {section.heading}
               </h2>
-              <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
                 {section.body}
               </p>
             </section>
@@ -176,22 +176,22 @@ const BlogPost = () => {
         <nav className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="Blog post navigation">
           {prevPost ? (
             <Link to={`/blog/${prevPost.slug}`}
-                  className="group flex flex-col p-4 bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 hover:border-primary/40 hover:shadow-md transition-all">
+                  className="group flex flex-col p-4 bg-white rounded-xl shadow-sm border border-gray-200 hover:border-primary/40 hover:shadow-md transition-all">
               <span className="text-xs text-gray-400 mb-1 flex items-center gap-1"><ArrowLeft className="h-3 w-3" />Previous</span>
-              <span className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary transition-colors line-clamp-2">{prevPost.title}</span>
+              <span className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors line-clamp-2">{prevPost.title}</span>
             </Link>
           ) : <div />}
           {nextPost && (
             <Link to={`/blog/${nextPost.slug}`}
-                  className="group flex flex-col p-4 bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 hover:border-primary/40 hover:shadow-md transition-all text-right">
+                  className="group flex flex-col p-4 bg-white rounded-xl shadow-sm border border-gray-200 hover:border-primary/40 hover:shadow-md transition-all text-right">
               <span className="text-xs text-gray-400 mb-1 flex items-center gap-1 justify-end">Next<ArrowRight className="h-3 w-3" /></span>
-              <span className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary transition-colors line-clamp-2">{nextPost.title}</span>
+              <span className="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors line-clamp-2">{nextPost.title}</span>
             </Link>
           )}
         </nav>
 
         {/* Internal links */}
-        <div className="mt-8 text-center text-sm text-gray-500 dark:text-gray-400 space-x-4">
+        <div className="mt-8 text-center text-sm text-gray-500 space-x-4">
           <Link to="/#projects" className="hover:text-primary transition-colors font-medium">Projects</Link>
           <span>·</span>
           <Link to="/resume" className="hover:text-primary transition-colors font-medium">Resume</Link>

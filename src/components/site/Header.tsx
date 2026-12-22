@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Moon, Sun, FileText, Linkedin, Github, Inbox, Home as HomeIcon } from 'lucide-react';
+import { Menu, X, Lock, Unlock, FileText, Linkedin, Github, Inbox, Home as HomeIcon } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useSite } from '@/lib/content';
 import { media } from '@/lib/media';
@@ -16,27 +16,16 @@ export const NAV = [
   { label: 'Contact', href: '/#contact', id: 'contact' },
 ];
 
-export const useTheme = () => {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
-  const toggle = () => {
-    const next = !dark; setDark(next);
-    document.documentElement.classList.toggle('dark', next);
-    try { localStorage.setItem('theme', next ? 'dark' : 'light'); } catch { /* ignore */ }
-  };
-  return { dark, toggle };
-};
-
 const NavLink = ({ item, active, onClick, className }: { item: typeof NAV[number]; active: boolean; onClick?: () => void; className: string }) =>
   item.href.startsWith('/#')
     ? <a href={item.href} onClick={onClick} aria-current={active ? 'page' : undefined} className={className}>{item.label}</a>
     : <Link to={item.href} onClick={onClick} aria-current={active ? 'page' : undefined} className={className}>{item.label}</Link>;
 
 const Header = () => {
-  const { content, isAdmin } = useSite();
+  const { content, isAdmin, setLoginOpen, logout } = useSite();
   const navigate = useNavigate();
   const [logoMenu, setLogoMenu] = useState(false);
   const { pathname } = useLocation();
-  const { dark, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('');
@@ -106,9 +95,17 @@ const Header = () => {
               {/linkedin/i.test(x.label) ? <Linkedin className="h-5 w-5" /> : <Github className="h-5 w-5" />}
             </a>
           ))}
-          <button onClick={toggle} className="rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground" aria-label="Toggle dark mode">
-            {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-          </button>
+          {isAdmin ? (
+            <button onClick={logout} title="Leave admin mode"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-2 text-xs font-semibold text-emerald-700 hover:bg-muted">
+              <Unlock className="h-4 w-4" /> <span className="hidden sm:inline">Admin</span>
+            </button>
+          ) : (
+            <button onClick={() => setLoginOpen(true)} aria-label="Admin"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-2 text-xs font-medium text-muted-foreground opacity-70 hover:bg-muted hover:opacity-100">
+              <Lock className="h-4 w-4" /> <span className="hidden sm:inline">Admin</span>
+            </button>
+          )}
           <a href={p.cvUrl} target="_blank" rel="noopener noreferrer" className="btn-primary hidden px-3.5 py-2 sm:inline-flex">
             <FileText className="h-4 w-4" /> CV
           </a>

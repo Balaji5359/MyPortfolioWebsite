@@ -36,29 +36,6 @@
     --header-h: 4rem;
   }
 
-  .dark {
-    --background: 218 30% 8%;
-    --foreground: 210 30% 94%;
-    --card: 218 28% 11%;
-    --card-foreground: 210 30% 94%;
-    --popover: 218 28% 11%;
-    --popover-foreground: 210 30% 94%;
-    --primary: 208 85% 62%;
-    --primary-foreground: 218 40% 10%;
-    --primary-glow: 200 90% 70%;
-    --research: 158 60% 52%;
-    --research-soft: 160 40% 14%;
-    --secondary: 218 24% 16%;
-    --secondary-foreground: 210 30% 94%;
-    --muted: 218 24% 15%;
-    --muted-foreground: 214 16% 66%;
-    --accent: 208 85% 62%;
-    --accent-foreground: 218 40% 10%;
-    --border: 218 20% 22%;
-    --input: 218 20% 22%;
-    --ring: 208 85% 62%;
-    --shadow-card: 0 1px 2px hsl(0 0% 0% / 0.3), 0 4px 16px hsl(0 0% 0% / 0.25);
-  }
 
   * { @apply border-border; }
 

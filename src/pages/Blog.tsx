@@ -92,11 +92,11 @@ const Blog = () => {
   return (
     <div className="bg-muted/30">
       {/* Top bar */}
-      <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-16 z-10">
+      <div className="bg-white border-b border-gray-200 sticky top-16 z-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-primary transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Portfolio
@@ -107,10 +107,10 @@ const Blog = () => {
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
         {/* Header */}
         <header className="text-center mb-10 sm:mb-14">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             R Balaji — <span className="text-primary">Technical Blog</span>
           </h1>
-          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
             Writing about AI Engineering, Amazon Bedrock, Agentic AI, AWS architecture, and building
             production-ready software systems.
           </p>
@@ -132,7 +132,7 @@ const Blog = () => {
             <Link
               key={post.slug}
               to={`/blog/${post.slug}`}
-              className="group bg-white dark:bg-gray-900 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-800 hover:-translate-y-1 flex flex-col"
+              className="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 hover:-translate-y-1 flex flex-col"
               aria-label={`Read: ${post.title}`}
             >
               {/* Gradient bar */}
@@ -144,7 +144,7 @@ const Blog = () => {
                   {post.tags.slice(0, 2).map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"
+                      className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600"
                     >
                       <Tag className="h-2.5 w-2.5" />{tag}
                     </span>
@@ -152,17 +152,17 @@ const Blog = () => {
                 </div>
 
                 {/* Title */}
-                <h2 className="text-base font-bold text-gray-900 dark:text-white mb-2 leading-snug group-hover:text-primary transition-colors">
+                <h2 className="text-base font-bold text-gray-900 mb-2 leading-snug group-hover:text-primary transition-colors">
                   {post.title}
                 </h2>
 
                 {/* Excerpt */}
-                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-3 flex-1 mb-4">
+                <p className="text-sm text-gray-600 leading-relaxed line-clamp-3 flex-1 mb-4">
                   {post.excerpt}
                 </p>
 
                 {/* Footer */}
-                <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-500 mt-auto">
+                <div className="flex items-center justify-between text-xs text-gray-500 mt-auto">
                   <span className="flex items-center gap-1">
                     <Clock className="h-3 w-3" />{post.readTime}
                   </span>
@@ -178,8 +178,8 @@ const Blog = () => {
         </div>
 
         {/* Internal links */}
-        <div className="mt-12 bg-white dark:bg-gray-900 rounded-2xl shadow-md p-6 border border-gray-100 dark:border-gray-800 text-center">
-          <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+        <div className="mt-12 bg-white rounded-2xl shadow-md p-6 border border-gray-100 text-center">
+          <p className="text-sm text-gray-600 mb-4">
             Want to see the projects these articles are based on?
           </p>
           <div className="flex flex-wrap justify-center gap-3">
