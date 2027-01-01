@@ -58,7 +58,7 @@ const Header = () => {
   const p = content.profile;
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 h-16 transition-all ${scrolled || open ? 'border-b border-border bg-background/90 backdrop-blur-md' : 'bg-transparent'}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 h-16 transition-all ${scrolled || open ? 'border-b border-border bg-background/95 shadow-sm backdrop-blur-md' : 'border-b border-transparent bg-background/85 backdrop-blur-md'}`}>
       <div className="container-page flex h-full items-center justify-between gap-4">
         <div className="relative min-w-0">
           <Link to="/" className="flex min-w-0 items-center gap-2.5"

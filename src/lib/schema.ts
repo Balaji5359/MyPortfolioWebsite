@@ -50,7 +50,8 @@ itemFields.certifications![4] = { key: 'image', label: 'Badge / certificate imag
 export const profileFields: Field[] = [
   T('name', 'Name'), T('headline', 'Headline'), T('affiliation', 'Affiliation'), T('status', 'Status line'),
   { key: 'tagline', label: 'Tagline', type: 'textarea' }, { key: 'statement', label: 'Research statement', type: 'textarea' },
-  { key: 'photo', label: 'Profile photo', type: 'image' }, T('location', 'Location'), T('email', 'Email'), T('cvUrl', 'CV link'),
+  { key: 'photo', label: 'Profile photo', type: 'image' },
+  { key: 'heroImage', label: 'Hero background photo', type: 'image', help: 'Shown behind the top of the home page. Clear it to remove.' }, T('location', 'Location'), T('email', 'Email'), T('cvUrl', 'CV link'),
   { key: 'interests', label: 'Research interests', type: 'tags' },
   { key: 'stats', label: 'Headline numbers', type: 'pairs', pair: ['value', 'label'] },
   { key: 'socials', label: 'Social links', type: 'links' },

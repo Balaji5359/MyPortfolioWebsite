@@ -37,6 +37,8 @@ export interface Profile {
   tagline: string;
   statement: string;
   photo: string;
+  /** Optional wide photo shown behind the top of the home page. */
+  heroImage?: string;
   location: string;
   email: string;
   cvUrl: string;
